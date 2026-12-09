@@ -11,7 +11,8 @@
   const webmKeys = ["webmUrl", "webm_url", "webm", "webmSrc", "webm_src"];
   const videoKeys = [
     "videoUrl", "video_url", "video", "youtubeUrl", "youtube_url", "videoLink",
-    "linkVideo", "urlVideo", "clipUrl", "clip", "mediaUrl", "media_url",
+    "linkVideo", "urlVideo", "exerciseVideo", "exercise_video", "demoVideo",
+    "demo_video", "clipUrl", "clip", "mediaUrl", "media_url",
     "streamUrl", "stream_url", "fileUrl", "file_url", "url", "src"
   ];
   const nestedKeys = ["exerciseMedia", "media", "multimedia", "assets", "demo", "video", "image", "sources"];
@@ -129,9 +130,7 @@
           : webmKeys.includes(key) ? "webm"
             : gifKeys.includes(key) ? "gif"
               : imageKeys.includes(key) ? "image"
-            : videoKeys.includes(key)
-                  ? "video"
-                  : "";
+                : "";
         add(value, nestedHint || keyHint);
       });
     });

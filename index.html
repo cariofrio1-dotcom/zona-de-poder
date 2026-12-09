@@ -6805,11 +6805,31 @@
         return null;
       }
 
+      /* Claves multimedia: si el catálogo ya resuelve el video, sus URLs canónicas
+         mandan sobre las guardadas en rutinas antiguas (hosts movidos/renombrados). */
+      const MEDIA_KEYS = new Set([
+        "videoUrl", "video_url", "video", "youtubeUrl", "youtube_url", "videoLink",
+        "linkVideo", "urlVideo", "exerciseVideo", "exercise_video", "demoVideo", "demo_video",
+        "clipUrl", "clip", "mediaUrl", "media_url", "streamUrl", "stream_url",
+        "fileUrl", "file_url", "url", "src",
+        "mp4Url", "mp4_url", "mp4", "mp4Src", "mp4_src",
+        "webmUrl", "webm_url", "webm", "webmSrc", "webm_src",
+        "gifUrl", "gif_url", "gif", "animationUrl", "animation_url", "animacion",
+        "imageUrl", "image_url", "image", "imagen", "thumbnailUrl", "thumbnail_url",
+        "thumbnail", "thumb", "posterUrl", "poster_url", "poster", "foto",
+        "exerciseMedia", "media", "multimedia", "assets", "demo", "sources"
+      ]);
+
       function mergeAssignedExercise(assigned, catalog) {
         const base = catalog || {};
+        const catalogMedia = window.ExerciseMedia.resolve(base);
+        const catalogProvidesMedia = Boolean(catalog) &&
+          (catalogMedia.hasVideo || catalogMedia.hasGif || catalogMedia.hasImage);
         const merged = { ...base };
         Object.entries(assigned || {}).forEach(([key, value]) => {
-          if (value !== "" && value !== null && value !== undefined) merged[key] = value;
+          if (value === "" || value === null || value === undefined) return;
+          if (catalogProvidesMedia && MEDIA_KEYS.has(key)) return;
+          merged[key] = value;
         });
         const media = window.ExerciseMedia.resolve(merged);
         const setRestSeconds = Number(assigned?.setRestSeconds ?? 0);
@@ -6878,14 +6898,13 @@
         const groups = new Map();
         selectedExercises.forEach((exercise) => {
           const viewExercise = mergeAssignedExercise(exercise, findCatalogExercise(exercise));
-          if (window.ZP_DEBUG_EXERCISE_MEDIA) {
-            console.log("Ejercicio:", viewExercise.nombre || viewExercise.name);
-            console.log("videoUrl:", viewExercise.videoUrl);
-            console.log("mediaUrl:", viewExercise.mediaUrl);
-            console.log("gifUrl:", viewExercise.gifUrl);
-            console.log("mp4Url:", viewExercise.mp4Url);
-            console.log("exerciseMedia:", viewExercise.exerciseMedia);
-          }
+          console.log("Ejercicio:", exercise.name);
+          console.log("Video:", exercise.videoUrl);
+          console.log("Imagen:", exercise.imageUrl);
+          console.log("Ejercicio cargado:", viewExercise.nombre || viewExercise.name);
+          console.log("Media URL:", viewExercise.mediaUrl);
+          console.log("Video URL:", viewExercise.videoUrl);
+          console.log("Imagen URL:", viewExercise.imageUrl);
           const rawType = String(viewExercise.type || "Personalizado").trim();
           const bucket = preferredTypes.find((type) => type.toLowerCase() === rawType.toLowerCase()) || "Otros";
           if (!groups.has(bucket)) groups.set(bucket, []);

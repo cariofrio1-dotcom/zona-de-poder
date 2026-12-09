@@ -12,7 +12,7 @@ Se completó una pasada de auditoría y endurecimiento sobre las 6 superficies H
 
 Resultados principales:
 
-- **24/24 pruebas automatizadas en verde** (`npm test`).
+- **25/25 pruebas automatizadas en verde** (`npm test`).
 - **Lighthouse 100/100/100** (Accesibilidad, Buenas prácticas, SEO) en `index.html`, `MACROS.html`, `calculadoradecalorias.html`, `pagina2.html` e `interfazdeaplicacion.html`.
 - **0 errores de consola** en las 6 páginas.
 - **0 desbordamientos horizontales** en viewports reales de 320, 375, 390, 480, 768, 1024, 1440 y 1920 px.
@@ -44,6 +44,7 @@ Resultados principales:
 
 | Archivo | Propósito |
 |---|---|
+| `assets/js/exercise-media.js` | Componente multimedia compartido (`ExerciseMedia.resolve`/`render`) con auto-play, fallbacks y detección de video, GIF, imagen, YouTube y Vimeo |
 | `assets/js/nutrition-engine.js` | Motor único de TMB, TDEE, calorías objetivo, macros y validaciones (15–100 años) |
 | `assets/js/nutrition-storage.js` | Diario local por fecha y ámbito, saneado, cuotas y errores controlados |
 | `offline.html` | Pantalla offline premium con accesos a calculadoras y reintento |
@@ -242,7 +243,9 @@ El proyecto queda en un estado notablemente más estable, accesible, rápido y s
 
 **Solución aplicada en `index.html`:**
 
-- Nueva resolución unificada de medios (`resolveExerciseMedia`) que normaliza alias de imagen, GIF y video (`imageUrl`, `image_url`, `imagen`, `image`, `thumbnail`, `thumbnailUrl`, `thumb`, `poster`, `posterUrl`, `foto`, `gifUrl`, `gif_url`, `gif`, `animationUrl`, `animacion`, `videoUrl`, `video_url`, `youtubeUrl`, `youtube_url`, `videoLink`, `linkVideo`, `urlVideo`, `clipUrl`, objetos `image`, `video`, `media`, `multimedia`, `assets`, `demo` y `mediaUrl`/`media_url`).
+- Nueva resolución unificada de medios (`resolveExerciseMedia`) que normaliza alias de imagen, GIF y video (`imageUrl`, `image_url`, `imagen`, `image`, `thumbnail`, `thumbnailUrl`, `thumb`, `poster`, `posterUrl`, `foto`, `gifUrl`, `gif_url`, `gif`, `animationUrl`, `animacion`, `videoUrl`, `video_url`, `exerciseVideo`, `exercise_video`, `demoVideo`, `demo_video`, `youtubeUrl`, `youtube_url`, `videoLink`, `linkVideo`, `urlVideo`, `clipUrl`, objetos `image`, `video`, `media`, `multimedia`, `assets`, `demo` y `mediaUrl`/`media_url`).
+- Las URL genéricas sin extensión reconocible (por ejemplo `https://example.com/watch?v=1`) ya **no** se fabrican como video: se resuelven como ilustración para evitar un reproductor que fallaría. Los campos explícitos `mp4Url`/`webmUrl`/`gifUrl` y las URL con extensión o YouTube/Vimeo sí se tratan como video.
+- `mergeAssignedExercise` prioriza los medios canónicos del catálogo cuando el ejercicio coincide: si la rutina guardada trae URL antiguas o con el host cambiado, el catálogo recupera el video que sí reproduce en lugar de mostrar solo la imagen de respaldo.
 - Detección y conversión automática de YouTube (incluido Shorts), `youtu.be`, Vimeo (incluido `player.vimeo.com`) y archivos directos MP4/WebM/OGG/MOV; el GIF se reconoce como medio de animación.
 - `ExerciseMedia` es el componente compartido único por **Rutinas Semanales** y la vista del alumno:
   - `ExerciseMedia.resolve(exercise)` expone el resolver normalizado.
@@ -260,11 +263,11 @@ El proyecto queda en un estado notablemente más estable, accesible, rápido y s
 - El formulario del entrenador incorpora `Categoría`, `Imagen demostrativa HTTPS` y un campo oculto `catalogId`; al seleccionar un ejercicio del catálogo se autocompletan imagen, video y categoría, y esos campos se guardan en `student_routines.days` (jsonb) y en el modo local.
 - El formulario de creación de ejercicios personalizados incorpora una imagen demostrativa opcional y valida ambas URLs (video e imagen) como HTTPS.
 - `normalizeDays` mapea los alias de medios y categoría y valida las URLs de imagen/video antes de guardar o renderizar.
-- Se añadieron los logs de depuración solicitados por cada ejercicio renderizado:
-  - `console.log("Ejercicio:", viewExercise.name);`
-  - `console.log("Imagen:", viewExercise.imageUrl);`
-  - `console.log("Video:", viewExercise.videoUrl);`
-  - `console.log("Ejercicio cargado:", viewExercise.nombre);`
+- Se añadieron los logs solicitados por cada ejercicio renderizado en la rutina del alumno:
+  - `console.log("Ejercicio:", exercise.name);`
+  - `console.log("Video:", exercise.videoUrl);`
+  - `console.log("Imagen:", exercise.imageUrl);`
+  - `console.log("Ejercicio cargado:", viewExercise.nombre || viewExercise.name);`
   - `console.log("Media URL:", viewExercise.mediaUrl);`
   - `console.log("Video URL:", viewExercise.videoUrl);`
   - `console.log("Imagen URL:", viewExercise.imageUrl);`
@@ -283,6 +286,8 @@ El proyecto queda en un estado notablemente más estable, accesible, rápido y s
 - Catálogo remoto: **622/622** ejercicios con imagen y video resueltos; **0** sin medios.
 - Rutina de prueba con 6 ejercicios (video directo, miniatura, YouTube Shorts, Vimeo, sin medios y ejercicio antiguo sin media): **6/6** tarjetas renderizadas, todas con medios antes de la prescripción y **4** ítems de prescripción cada una.
 - Recuperación de rutina antigua: un ejercicio guardado solo con nombre recuperó desde el catálogo su categoría `Compuesto`, grupo muscular, descripción, miniatura y video MP4.
+- Reproducción automática verificada con 6 ejercicios reales del catálogo dentro de la tarjeta compartida: `readyState 4`, `paused: false`, `muted: true`, `loop: true`, `playsInline: true`, sin `error` y `currentTime` avanzando. Ninguna tarjeta mostró una imagen estática en lugar del video.
+- Caso de rutina antigua con host obsoleto (`videos.erasfitness.com`): tras la corrección, el video se recuperó del catálogo (`videos.eresfitness.com/...mp4`), se reprodujo y dejó de mostrarse la miniatura de respaldo.
 - Componente compartido verificado: la misma tarjeta se genera con `window.ExerciseMedia.render`, y tanto la vista del alumno como el borrador del entrenador (rutinas semanales) consumen ese componente, eliminando la divergencia de render.
 - Formulario del entrenador: al elegir un ejercicio remoto se autocompletan `type`, `imageUrl`, `videoUrl` y `catalogId`; al guardar, el ejercicio persistió con esos campos y el borrador mostró el reproductor.
 - Edición de una rutina antigua: el editor recuperó automáticamente `type`, `imageUrl`, `videoUrl` y `catalogId` desde el catálogo.
@@ -291,5 +296,5 @@ El proyecto queda en un estado notablemente más estable, accesible, rápido y s
 - GIF: `resolveExerciseMedia` detecta `gifUrl`/`gif` y `exerciseDemoMarkup` renderiza el GIF dentro del contenedor 16:9 con etiqueta `GIF`.
 - Contenido no integrable (host externo no soportado): la tarjeta muestra la miniatura y un estado interno `data-media-kind="video-external"` con el texto "Video no integrado", sin enlaces externos.
 - Consola: **0 errores**.
-- `npm test`: **24/24** en verde.
+- `npm test`: **25/25** en verde.
 - `npm run audit:exercises`: **622 ejercicios**, **622 IDs únicos**, **0 errores**, **9 avisos**.

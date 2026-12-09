@@ -270,6 +270,8 @@ test("shared exercise media resolver preserves aliases and applies media priorit
     ["mediaUrl", "https://cdn.example/c.mp4"],
     ["media_url", "https://cdn.example/d.mp4"],
     ["mp4Url", "https://cdn.example/e.mp4"],
+    ["exerciseVideo", "https://cdn.example/e2.mp4"],
+    ["exercise_video", "https://cdn.example/e3.mp4"],
     ["gifUrl", "https://cdn.example/f.gif"],
     ["animationUrl", "https://cdn.example/g.gif"],
     ["thumbnailUrl", "https://cdn.example/h.webp"]
@@ -339,12 +341,16 @@ test("student routine cards render media before the prescription and keep every 
   const index = fs.readFileSync("index.html", "utf8");
   assert.match(index, /function mergeAssignedExercise\(assigned, catalog\)/);
   assert.match(index, /function findCatalogExercise\(exercise\)/);
-  assert.match(index, /console\.log\("Ejercicio:", viewExercise\.nombre \|\| viewExercise\.name\)/);
-  assert.match(index, /console\.log\("videoUrl:", viewExercise\.videoUrl\)/);
-  assert.match(index, /console\.log\("mediaUrl:", viewExercise\.mediaUrl\)/);
-  assert.match(index, /console\.log\("gifUrl:", viewExercise\.gifUrl\)/);
-  assert.match(index, /console\.log\("mp4Url:", viewExercise\.mp4Url\)/);
-  assert.match(index, /console\.log\("exerciseMedia:", viewExercise\.exerciseMedia\)/);
+  assert.match(index, /const MEDIA_KEYS = new Set\(\[/);
+  assert.match(index, /const catalogProvidesMedia = Boolean\(catalog\)/);
+  assert.match(index, /if \(catalogProvidesMedia && MEDIA_KEYS\.has\(key\)\) return;/);
+  assert.match(index, /console\.log\("Ejercicio:", exercise\.name\)/);
+  assert.match(index, /console\.log\("Video:", exercise\.videoUrl\)/);
+  assert.match(index, /console\.log\("Imagen:", exercise\.imageUrl\)/);
+  assert.match(index, /console\.log\("Ejercicio cargado:", viewExercise/);
+  assert.match(index, /console\.log\("Media URL:", viewExercise\.mediaUrl\)/);
+  assert.match(index, /console\.log\("Video URL:", viewExercise\.videoUrl\)/);
+  assert.match(index, /console\.log\("Imagen URL:", viewExercise\.imageUrl\)/);
   assert.match(index, /exerciseCard\(view, studentActiveDay, false, \{ mediaFirst: true \}\)/);
   assert.match(index, /const bucket = preferredTypes\.find\(\(type\) => type\.toLowerCase\(\) === rawType\.toLowerCase\(\)\) \|\| "Otros"/);
   assert.match(index, /typeHeadings\[type\] \|\| "Ejercicios"/);
