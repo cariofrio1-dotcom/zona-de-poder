@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06080d">
+  <meta name="description" content="Calculadora de calorías, TMB, TDEE y macros con diario de alimentos guardado en tu dispositivo. NutriBalance by Zona de Poder.">
+  <link rel="canonical" href="https://zona-de-poder-six.vercel.app/pagina2.html">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,13 +14,14 @@
   <title>NutriBalance | Nutrición inteligente</title>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="page-shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>NutriBalance</span></div>
       <span class="local-badge">100% local · PWA lista</span>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">Nutrición de alto rendimiento</p>
@@ -104,7 +107,7 @@
           <article class="card metric">
             <div class="metric-label">Proteína diaria</div>
             <div class="metric-value"><span id="target-protein">—</span><span class="metric-unit">g</span></div>
-            <div class="metric-note">Meta recomendada</div>
+            <div class="metric-note" id="protein-guidance">Meta recomendada</div>
           </article>
         </div>
 
@@ -132,6 +135,7 @@
               </div>
             </div>
             <p class="progress-footnote" style="margin-top:14px;color:var(--muted);font-size:.84rem">Las barras muestran avance hasta la meta; pueden superar el 100%.</p>
+            <p class="progress-footnote" id="fat-guidance" style="margin-top:8px;color:var(--muted);font-size:.84rem"></p>
           </section>
 
           <section class="card section-card" aria-labelledby="plan-title">
@@ -146,6 +150,7 @@
         <section class="card section-card" aria-labelledby="food-title">
           <div class="section-heading">
             <div><span class="step-label">03 · Registro</span><h2 id="food-title" style="margin-top:7px">Alimentos consumidos</h2><p>Selecciona un alimento y registra la cantidad en gramos.</p></div>
+            <div class="section-actions"><button class="ghost-button" type="button" id="clear-diary">Borrar día</button></div>
           </div>
           <form class="food-form" id="food-form" novalidate>
             <div class="field">
@@ -159,6 +164,7 @@
             <button class="button" type="submit">＋ Agregar</button>
           </form>
           <p class="message" id="food-message" role="alert" aria-live="polite"></p>
+          <p class="diary-status" id="diary-status" role="status" aria-live="polite"></p>
           <div class="table-wrap">
             <table class="food-table">
               <thead><tr><th>Alimento</th><th>Cantidad</th><th>Proteínas</th><th>Carbohidratos</th><th>Grasas</th><th>Calorías</th><th><span class="sr-only">Acción</span></th></tr></thead>
@@ -176,6 +182,9 @@
     <footer>NutriBalance · Experiencia premium para seguimiento nutricional</footer>
   </div>
 
+  <script src="assets/js/nutrition-engine.js"></script>
+  <script>window.NUTRITION_STORAGE_SCOPE = "classic";</script>
+  <script src="assets/js/nutrition-storage.js"></script>
   <script>
     "use strict";
 
@@ -202,12 +211,15 @@
       { group: "Grasas saludables", name: "Aceite de oliva", protein: 0, carbs: 0, fat: 100 }
     ];
 
+    foods.forEach((food) => { food.calories = food.protein * 4 + food.carbs * 4 + food.fat * 9; });
+
     const profileForm = document.querySelector("#profile-form");
     const foodForm = document.querySelector("#food-form");
     const foodSelect = document.querySelector("#food-select");
     const foodRows = document.querySelector("#food-rows");
     const profileMessage = document.querySelector("#profile-message");
     const foodMessage = document.querySelector("#food-message");
+    const diaryStatus = document.querySelector("#diary-status");
     const dashboard = document.querySelector("#dashboard");
     let targets = null;
     let entries = [];
@@ -219,11 +231,7 @@
     }).format(value);
 
     function nutritionFor(food, grams) {
-      const factor = grams / 100;
-      const protein = food.protein * factor;
-      const carbs = food.carbs * factor;
-      const fat = food.fat * factor;
-      return { protein, carbs, fat, calories: protein * 4 + carbs * 4 + fat * 9 };
+      return window.NutritionEngine.nutrientsForFood(food, grams);
     }
 
     function populateFoodSelect() {
@@ -252,36 +260,17 @@
 
       if (!Number.isFinite(weight) || weight < 20 || weight > 350) return { error: "Ingresa un peso entre 20 y 350 kg." };
       if (!Number.isFinite(height) || height < 100 || height > 250) return { error: "Ingresa una estatura entre 100 y 250 cm." };
-      if (!Number.isInteger(age) || age < 15 || age > 100) return { error: "Ingresa una edad entera entre 15 y 100 años." };
-      if (!["male", "female"].includes(sex) || !Number.isFinite(activity) || !["lose", "maintain", "gain"].includes(goal)) {
-        return { error: "Revisa las opciones de sexo, actividad y objetivo." };
-      }
-      return { weight, height, age, sex, activity, goal };
+      const profile = { weight, height, age, sex, activity, goal };
+      return window.NutritionEngine.validateProfile(profile) ? { error: window.NutritionEngine.validateProfile(profile) } : profile;
     }
 
     function calculateTargets(profile) {
-      const sexOffset = profile.sex === "male" ? 5 : -161;
-      const bmr = 10 * profile.weight + 6.25 * profile.height - 5 * profile.age + sexOffset;
-      const tdee = bmr * profile.activity;
-      const calorieFactor = profile.goal === "lose" ? 0.85 : profile.goal === "gain" ? 1.10 : 1;
-      const calories = Math.round(tdee * calorieFactor);
-      const proteinPerKg = profile.goal === "lose" ? 1.8 : profile.goal === "gain" ? 2 : 1.6;
-      const protein = profile.weight * proteinPerKg;
-      const fat = Math.max(profile.weight * 0.6, calories * 0.25 / 9);
-      const carbs = Math.max(0, (calories - protein * 4 - fat * 9) / 4);
-      return { bmr, tdee, calories, protein, carbs, fat, goal: profile.goal };
+      return window.NutritionEngine.calculateTargets(profile);
     }
 
     function updateProgress() {
       if (!targets) return;
-      const totals = entries.reduce((sum, entry) => {
-        const amount = nutritionFor(foods[entry.foodIndex], entry.grams);
-        sum.protein += amount.protein;
-        sum.carbs += amount.carbs;
-        sum.fat += amount.fat;
-        sum.calories += amount.calories;
-        return sum;
-      }, { protein: 0, carbs: 0, fat: 0, calories: 0 });
+      const totals = window.NutritionEngine.sumEntries(entries, (entry) => foods[entry.foodIndex]);
 
       const metrics = [
         { key: "protein", label: "protein", unit: "g", target: targets.protein },
@@ -342,6 +331,8 @@
         removeButton.setAttribute("aria-label", `Quitar ${food.name} del registro`);
         removeButton.addEventListener("click", () => {
           entries = entries.filter((item) => item.id !== entry.id);
+          const saved = window.saveNutritionData({ targets, entries });
+          diaryStatus.textContent = saved ? "Alimento eliminado del diario." : (window.NutritionStorage?.getLastError() || "No se pudo guardar el cambio.");
           renderFoodEntries();
         });
         actionCell.append(removeButton);
@@ -356,6 +347,8 @@
       document.querySelector("#tdee-value").textContent = formatNumber(targets.tdee);
       document.querySelector("#target-calories").textContent = formatNumber(targets.calories);
       document.querySelector("#target-protein").textContent = formatNumber(targets.protein);
+      document.querySelector("#protein-guidance").textContent = targets.proteinGuidance;
+      document.querySelector("#fat-guidance").textContent = `Grasa diaria sugerida: ${formatNumber(targets.fat)} g. ${targets.fatGuidance}.`;
       const goalLabels = { lose: "Déficit moderado del 15%", maintain: "Calorías de mantenimiento", gain: "Superávit moderado del 10%" };
       document.querySelector("#goal-note").textContent = goalLabels[targets.goal];
       renderMeals(targets);
@@ -404,6 +397,9 @@
       }
       profileMessage.textContent = "";
       targets = calculateTargets(profile);
+      const saved = window.saveNutritionData({ targets, entries });
+      profileMessage.textContent = saved ? "Metas y diario guardados en este dispositivo." : "No se pudieron guardar las metas; revisa el almacenamiento del navegador.";
+      diaryStatus.textContent = saved ? "Diario de hoy guardado automáticamente." : "";
       renderTargets();
       dashboard.classList.add("visible");
       dashboard.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -427,11 +423,37 @@
         return;
       }
       entries.push({ id: nextEntryId++, foodIndex, grams });
+      const saved = window.saveNutritionData({ targets, entries });
+      foodMessage.textContent = saved ? "Alimento guardado en tu diario." : "No se pudo guardar el diario en este dispositivo.";
+      diaryStatus.textContent = saved ? "Diario de hoy guardado automáticamente." : "";
       foodForm.elements.grams.value = "";
       renderFoodEntries();
     });
 
     populateFoodSelect();
+    const savedNutrition = window.loadNutritionData();
+    if (savedNutrition) {
+      targets = savedNutrition.targets;
+      entries = savedNutrition.entries.filter((entry) => Number.isInteger(entry.foodIndex) && foods[entry.foodIndex]);
+      nextEntryId = entries.reduce((next, entry) => Math.max(next, Number(entry.id) + 1 || next), 1);
+      if (targets) { renderTargets(); dashboard.classList.add("visible"); }
+      renderFoodEntries();
+      const count = entries.length;
+      diaryStatus.textContent = count
+        ? `Diario restaurado: ${count === 1 ? "1 alimento guardado" : `${count} alimentos guardados`} en este dispositivo.`
+        : "Diario de hoy listo. Los cambios se guardan automáticamente.";
+    } else {
+      diaryStatus.textContent = "Los cambios se guardan automáticamente en este dispositivo.";
+    }
+
+    document.querySelector("#clear-diary")?.addEventListener("click", () => {
+      if (!window.confirm("¿Borrar los alimentos registrados hoy? Esta acción no se puede deshacer.")) return;
+      entries = [];
+      window.clearNutritionData();
+      foodMessage.textContent = "";
+      diaryStatus.textContent = "Diario de hoy borrado.";
+      renderFoodEntries();
+    });
   </script>
   <script src="assets/js/ui.js" defer></script>
   <script src="pwa.js"></script>

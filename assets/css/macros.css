@@ -21,6 +21,7 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { overflow-x: hidden; }
 body {
   min-width: 320px;
   color: var(--text);

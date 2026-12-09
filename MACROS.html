@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050907">
+  <meta name="description" content="Calculadora de calorías, TMB, TDEE y macros con diario de alimentos guardado en tu dispositivo. NutriBalance by Zona de Poder.">
+  <link rel="canonical" href="https://zona-de-poder-six.vercel.app/MACROS.html">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +15,7 @@
   <link rel="stylesheet" href="assets/css/macros.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>NutriBalance</span></div>
@@ -21,7 +24,7 @@
         <a class="header-link" href="index.html">Ir a Zona de Poder <span aria-hidden="true">↗</span></a>
       </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-inner">
           <div class="hero-copy-column">
@@ -35,7 +38,10 @@
           </div>
           <div class="hero-visual" aria-label="Frutas y verduras frescas" role="img">
             <span class="hero-letter" aria-hidden="true">N</span>
-            <img src="assets/img/nutribalance-hero.jpg" alt="Frutas y verduras frescas, aguacates, tomates y cítricos" fetchpriority="high">
+            <picture>
+              <source type="image/webp" srcset="assets/img/nutribalance-hero.webp">
+              <img src="assets/img/nutribalance-hero.jpg" alt="Frutas y verduras frescas, aguacates, tomates y cítricos" width="1400" height="933" fetchpriority="high" decoding="async">
+            </picture>
             <span class="hero-image-caption"><span class="caption-dot"></span> Nutrición para tu ritmo</span>
           </div>
           <div class="hero-features" aria-label="Ventajas de NutriBalance">
@@ -54,15 +60,15 @@
         </div>
         <form id="profile-form" novalidate>
           <div class="form-grid">
-            <div class="field"><label for="weight">Peso (kg)</label><input id="weight" name="weight" type="number" min="20" max="350" step="0.1" placeholder="Ej. 68" required></div>
+            <div class="field"><label for="weight">Peso (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" min="20" max="350" step="0.1" placeholder="Ej. 68" required></div>
             <div class="field"><label for="height">Estatura (cm)</label><input id="height" name="height" type="number" min="100" max="250" step="0.1" placeholder="Ej. 170" required></div>
-            <div class="field"><label for="age">Edad (años)</label><input id="age" name="age" type="number" min="18" max="100" step="1" placeholder="Ej. 30" required></div>
+            <div class="field"><label for="age">Edad (años)</label><input id="age" name="age" type="number" min="15" max="100" step="1" placeholder="Ej. 30" required></div>
             <div class="field"><label for="sex">Sexo</label><select id="sex" name="sex" required><option value="">Selecciona</option><option value="male">Masculino</option><option value="female">Femenino</option></select></div>
             <div class="field"><label for="activity">Actividad física</label><select id="activity" name="activity" required><option value="">Selecciona</option><option value="1.2">Sedentario</option><option value="1.375">Ligero</option><option value="1.55">Moderado</option><option value="1.725">Intenso</option><option value="1.9">Muy intenso</option></select></div>
             <div class="field"><label for="goal">Objetivo</label><select id="goal" name="goal" required><option value="">Selecciona</option><option value="lose">Bajar peso</option><option value="maintain">Mantener peso</option><option value="gain">Ganar masa muscular</option></select></div>
           </div>
           <div class="form-footer" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px">
-            <span class="form-note" style="color:var(--muted);font-size:.85rem">Edad admitida: 18 a 100 años. Resultados estimativos.</span>
+            <span class="form-note" style="color:var(--muted);font-size:.85rem">Edad admitida: 15 a 100 años. Resultados estimativos.</span>
             <button class="primary-button" type="submit">Calcular mi guía <span aria-hidden="true">→</span></button>
           </div>
           <p class="error-message" id="profile-error" role="alert" aria-live="polite"></p>
@@ -78,15 +84,15 @@
         <section class="card" aria-labelledby="macro-target-title">
           <div class="section-heading"><div><p class="section-kicker">Tu referencia diaria</p><h2 id="macro-target-title">Objetivos de macronutrientes</h2></div></div>
           <div class="macro-targets">
-            <div class="macro-target"><div class="macro-target-top"><span class="macro-target-name"><i class="dot protein-dot"></i>Proteínas</span><span class="macro-target-name">Peso y objetivo</span></div><div class="macro-target-value"><span id="protein-target">—</span> <span class="metric-unit">g</span></div></div>
+            <div class="macro-target"><div class="macro-target-top"><span class="macro-target-name"><i class="dot protein-dot"></i>Proteínas</span><span class="macro-target-name">Según objetivo</span></div><div class="macro-target-value"><span id="protein-target">—</span> <span class="metric-unit">g</span></div><div class="metric-caption" id="protein-guidance">Rango de referencia</div></div>
             <div class="macro-target"><div class="macro-target-top"><span class="macro-target-name"><i class="dot carb-dot"></i>Carbohidratos</span><span class="macro-target-name">Energía restante</span></div><div class="macro-target-value"><span id="carb-target">—</span> <span class="metric-unit">g</span></div></div>
-            <div class="macro-target"><div class="macro-target-top"><span class="macro-target-name"><i class="dot fat-dot"></i>Grasas</span><span class="macro-target-name">25% energía</span></div><div class="macro-target-value"><span id="fat-target">—</span> <span class="metric-unit">g</span></div></div>
+            <div class="macro-target"><div class="macro-target-top"><span class="macro-target-name"><i class="dot fat-dot"></i>Grasas</span><span class="macro-target-name">Según objetivo</span></div><div class="macro-target-value"><span id="fat-target">—</span> <span class="metric-unit">g</span></div><div class="metric-caption" id="fat-guidance">Rango de referencia</div></div>
           </div>
         </section>
 
         <div class="main-grid">
           <section class="card food-card" aria-labelledby="food-title">
-            <div class="section-heading"><div><p class="section-kicker">Paso 2 · Tu consumo</p><h2 id="food-title">Registra tus alimentos</h2><p>Indica los gramos consumidos.</p></div><span class="fresh-badge">Fresh · Today</span></div>
+            <div class="section-heading"><div><p class="section-kicker">Paso 2 · Tu consumo</p><h2 id="food-title">Registra tus alimentos</h2><p>Indica los gramos consumidos.</p></div><div class="section-actions"><span class="fresh-badge">Fresh · Today</span><button class="ghost-button" type="button" id="clear-diary">Borrar día</button></div></div>
             <form id="food-form" class="food-entry">
               <div class="field"><label for="food-select">Alimento</label>
                 <select id="food-select" class="food-select" required>
@@ -97,13 +103,21 @@
                   <optgroup label="Verduras"><option value="broccoli">Brócoli</option><option value="carrot">Zanahoria</option><option value="tomato">Tomate</option></optgroup>
                   <optgroup label="Lácteos"><option value="milk">Leche</option><option value="yogurt">Yogur natural</option><option value="cheese">Queso</option></optgroup>
                   <optgroup label="Grasas saludables"><option value="avocado">Aguacate</option><option value="almonds">Almendras</option><option value="oliveOil">Aceite de oliva</option></optgroup>
-                </select>
+                                  <optgroup label="Más cereales"><option value="arrozBlancoCrudo">Arroz blanco, crudo</option><option value="arrozIntegralCrudo">Arroz integral, crudo</option><option value="pastaCruda">Pasta alimenticia, cruda</option><option value="harinaTrigo">Harina de trigo</option><option value="panBlanco">Pan blanco de barra</option><option value="allBran">Cereal All-Bran</option><option value="coposMaiz">Copos de maíz</option><option value="biscote">Biscote</option></optgroup>
+                  <optgroup label="Más lácteos"><option value="lecheEntera">Leche entera UHT</option><option value="lecheDesnatada">Leche desnatada UHT</option><option value="yogurEntero">Yogur entero natural</option><option value="yogurDesnatado">Yogur desnatado natural</option><option value="yogurFrutas">Yogur entero con frutas</option><option value="requeson">Requesón</option><option value="quesoBurgos">Queso fresco tipo Burgos</option><option value="manchegoSemi">Queso manchego semicurado</option></optgroup>
+                  <optgroup label="Carnes y huevos"><option value="polloSinPiel">Pollo sin piel, crudo</option><option value="pavoSinPiel">Pavo sin piel, crudo</option><option value="lomoCerdo">Lomo de cerdo, crudo</option><option value="solomilloTernera">Solomillo de ternera, crudo</option><option value="jamonCocido">Jamón cocido extra</option><option value="jamonCurado">Jamón curado con grasa</option><option value="bacon">Bacón a la parrilla</option><option value="chorizo">Chorizo</option><option value="conejo">Conejo, crudo</option><option value="huevoEntero">Huevo entero</option></optgroup>
+                  <optgroup label="Pescados y mariscos"><option value="bacalao">Bacalao fresco, crudo</option><option value="merluza">Merluza, cruda</option><option value="salmon">Salmón, crudo</option><option value="sardina">Sardina, cruda</option><option value="trucha">Trucha, cruda</option><option value="lubina">Lubina, cruda</option><option value="atunCrudo">Atún, crudo</option><option value="anchoas">Anchoas en aceite</option><option value="calamar">Calamar, crudo</option><option value="langostino">Langostino, crudo</option></optgroup>
+                  <optgroup label="Legumbres"><option value="garbanzoSeco">Garbanzo seco</option><option value="lentejaSeca">Lenteja seca</option><option value="alubiaSeca">Alubia blanca seca</option><option value="sojaSeca">Soja seca</option><option value="guisante">Guisante fresco</option></optgroup>
+                  <optgroup label="Más verduras"><option value="acelga">Acelga, cruda</option><option value="calabacin">Calabacín, crudo</option><option value="cebolla">Cebolla blanca, cruda</option><option value="champinon">Champiñón, crudo</option><option value="espinaca">Espinaca, cruda</option><option value="lechuga">Lechuga, cruda</option><option value="pepino">Pepino, crudo</option><option value="pimiento">Pimiento rojo, crudo</option><option value="ajo">Ajo, crudo</option><option value="berenjena">Berenjena, cruda</option><option value="coliflor">Coliflor, cruda</option></optgroup>
+                  <optgroup label="Más frutas"><option value="fresa">Fresón, crudo</option><option value="pera">Pera</option><option value="kiwi">Kiwi</option><option value="mandarina">Mandarina</option><option value="datil">Dátil seco</option><option value="melocoton">Melocotón</option><option value="pasas">Pasas, crudas</option></optgroup>
+                  <optgroup label="Más grasas"><option value="aceiteGirasol">Aceite de girasol</option><option value="mantequilla">Mantequilla</option><option value="mantecaCerdo">Manteca de cerdo</option></optgroup></select>
               </div>
               <div class="field"><label for="food-grams">Cantidad</label><input id="food-grams" type="number" min="1" max="10000" step="1" placeholder="gramos" required></div>
               <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Añadir</button>
             </form>
             <p class="error-message" id="food-error" role="alert" aria-live="polite"></p>
-            <div class="food-list" id="food-list" aria-live="polite"><div class="empty-state">Aún no has registrado alimentos. Añade el primero arriba.</div></div>
+            <p class="save-status" id="diary-status" role="status" aria-live="polite"></p>
+            <div class="food-list" id="food-list"><div class="empty-state">Aún no has registrado alimentos. Añade el primero arriba.</div></div>
           </section>
 
           <section class="card progress-card" aria-labelledby="progress-title">
@@ -127,6 +141,9 @@
     <footer class="footer">NutriBalance · Herramienta informativa de bienestar</footer>
   </div>
 
+  <script src="assets/js/nutrition-engine.js"></script>
+  <script>window.NUTRITION_STORAGE_SCOPE = "macros";</script>
+  <script src="assets/js/nutrition-storage.js"></script>
   <script>
     "use strict";
 
@@ -153,12 +170,102 @@
       oliveOil: { name: "Aceite de oliva", group: "Grasas saludables", protein: 0, carbs: 0, fat: 100, calories: 884 }
     };
 
+    // Valores de referencia por 100 g, transcritos de las tablas compartidas (CTA-CESNID, 2003).
+    Object.assign(foods, {
+      arrozBlancoCrudo: { name: "Arroz blanco, crudo", group: "Cereales", protein: 7.1, carbs: 78.3, fat: 0.9, calories: 349 },
+      arrozIntegralCrudo: { name: "Arroz integral, crudo", group: "Cereales", protein: 7.5, carbs: 73.9, fat: 2.6, calories: 349 },
+      pastaCruda: { name: "Pasta alimenticia, cruda", group: "Cereales", protein: 12.5, carbs: 70.9, fat: 1.4, calories: 347 },
+      harinaTrigo: { name: "Harina de trigo", group: "Cereales", protein: 10, carbs: 71.5, fat: 1.3, calories: 338 },
+      panBlanco: { name: "Pan blanco de barra", group: "Cereales", protein: 8.9, carbs: 47, fat: 1.5, calories: 238 },
+      allBran: { name: "Cereal All-Bran", group: "Cereales", protein: 14, carbs: 45.6, fat: 2.4, calories: 260 },
+      coposMaiz: { name: "Copos de maíz", group: "Cereales", protein: 7.8, carbs: 80, fat: 1.4, calories: 364 },
+      biscote: { name: "Biscote", group: "Cereales", protein: 10, carbs: 73.6, fat: 6.4, calories: 392 },
+
+      lecheEntera: { name: "Leche entera UHT", group: "Lácteos", protein: 3.1, carbs: 4.6, fat: 3.7, calories: 64 },
+      lecheDesnatada: { name: "Leche desnatada UHT", group: "Lácteos", protein: 3.3, carbs: 4.6, fat: 0.1, calories: 32 },
+      yogurEntero: { name: "Yogur entero natural", group: "Lácteos", protein: 4.9, carbs: 3.9, fat: 2.5, calories: 49 },
+      yogurDesnatado: { name: "Yogur desnatado natural", group: "Lácteos", protein: 3.4, carbs: 4.2, fat: 0.3, calories: 33 },
+      yogurFrutas: { name: "Yogur entero con frutas", group: "Lácteos", protein: 3.8, carbs: 14.9, fat: 2.2, calories: 95 },
+      requeson: { name: "Requesón", group: "Lácteos", protein: 9.9, carbs: 2.3, fat: 7.6, calories: 117 },
+      quesoBurgos: { name: "Queso fresco tipo Burgos", group: "Lácteos", protein: 13.3, carbs: 2.5, fat: 14.8, calories: 196 },
+      manchegoSemi: { name: "Queso manchego semicurado", group: "Lácteos", protein: 27, carbs: 0, fat: 30.3, calories: 381 },
+
+      polloSinPiel: { name: "Pollo sin piel, crudo", group: "Proteínas", protein: 22.2, carbs: 0, fat: 3.9, calories: 124 },
+      pavoSinPiel: { name: "Pavo sin piel, crudo", group: "Proteínas", protein: 21.9, carbs: 0, fat: 2.2, calories: 108 },
+      lomoCerdo: { name: "Lomo de cerdo, crudo", group: "Proteínas", protein: 18, carbs: 0, fat: 14.7, calories: 204 },
+      solomilloTernera: { name: "Solomillo de ternera, crudo", group: "Proteínas", protein: 19.3, carbs: 0, fat: 2.4, calories: 99 },
+      jamonCocido: { name: "Jamón cocido extra", group: "Proteínas", protein: 19, carbs: 0.4, fat: 3, calories: 102 },
+      jamonCurado: { name: "Jamón curado con grasa", group: "Proteínas", protein: 28, carbs: 0, fat: 22.4, calories: 313 },
+      bacon: { name: "Bacón a la parrilla", group: "Proteínas", protein: 23.4, carbs: 0, fat: 21.5, calories: 287 },
+      chorizo: { name: "Chorizo", group: "Proteínas", protein: 19.8, carbs: 3.5, fat: 29.3, calories: 356 },
+      conejo: { name: "Conejo, crudo", group: "Proteínas", protein: 10.1, carbs: 0, fat: 5, calories: 85 },
+      huevoEntero: { name: "Huevo entero", group: "Proteínas", protein: 12.1, carbs: 0.3, fat: 12.1, calories: 158 },
+
+      bacalao: { name: "Bacalao fresco, crudo", group: "Pescados", protein: 18.3, carbs: 0, fat: 0.7, calories: 80 },
+      merluza: { name: "Merluza, cruda", group: "Pescados", protein: 17, carbs: 0, fat: 1.8, calories: 84 },
+      salmon: { name: "Salmón, crudo", group: "Pescados", protein: 20.2, carbs: 0, fat: 10.4, calories: 175 },
+      sardina: { name: "Sardina, cruda", group: "Pescados", protein: 17.1, carbs: 0, fat: 9.2, calories: 152 },
+      trucha: { name: "Trucha, cruda", group: "Pescados", protein: 19.4, carbs: 0, fat: 3.8, calories: 112 },
+      lubina: { name: "Lubina, cruda", group: "Pescados", protein: 19.3, carbs: 0, fat: 2.3, calories: 98 },
+      atunCrudo: { name: "Atún, crudo", group: "Pescados", protein: 23.7, carbs: 0, fat: 4.4, calories: 135 },
+      anchoas: { name: "Anchoas en aceite", group: "Pescados", protein: 27.4, carbs: 0.3, fat: 15.4, calories: 250 },
+      calamar: { name: "Calamar, crudo", group: "Pescados y mariscos", protein: 15.4, carbs: 1.1, fat: 1.7, calories: 81 },
+      langostino: { name: "Langostino, crudo", group: "Pescados y mariscos", protein: 23.3, carbs: 0, fat: 0.8, calories: 104 },
+
+      garbanzoSeco: { name: "Garbanzo seco", group: "Legumbres", protein: 20.4, carbs: 45.5, fat: 5.6, calories: 314 },
+      lentejaSeca: { name: "Lenteja seca", group: "Legumbres", protein: 23, carbs: 50.4, fat: 1.7, calories: 309 },
+      alubiaSeca: { name: "Alubia blanca seca", group: "Legumbres", protein: 21.4, carbs: 41.4, fat: 1.4, calories: 264 },
+      sojaSeca: { name: "Soja seca", group: "Legumbres", protein: 35.9, carbs: 9.7, fat: 18.6, calories: 350 },
+      guisante: { name: "Guisante fresco", group: "Legumbres", protein: 5, carbs: 8.6, fat: 0.7, calories: 65 },
+
+      acelga: { name: "Acelga, cruda", group: "Verduras", protein: 2.1, carbs: 2.7, fat: 0, calories: 19 },
+      calabacin: { name: "Calabacín, crudo", group: "Verduras", protein: 1.8, carbs: 2, fat: 0.2, calories: 17 },
+      cebolla: { name: "Cebolla blanca, cruda", group: "Verduras", protein: 1.1, carbs: 7, fat: 0.1, calories: 33 },
+      champinon: { name: "Champiñón, crudo", group: "Verduras", protein: 3.6, carbs: 0.5, fat: 1.2, calories: 27 },
+      espinaca: { name: "Espinaca, cruda", group: "Verduras", protein: 2.9, carbs: 0.8, fat: 0.4, calories: 18 },
+      lechuga: { name: "Lechuga, cruda", group: "Verduras", protein: 1.1, carbs: 1.3, fat: 0.6, calories: 15 },
+      pepino: { name: "Pepino, crudo", group: "Verduras", protein: 0.7, carbs: 2.8, fat: 0.1, calories: 12 },
+      pimiento: { name: "Pimiento rojo, crudo", group: "Verduras", protein: 0.9, carbs: 4.9, fat: 0.2, calories: 25 },
+      ajo: { name: "Ajo, crudo", group: "Verduras", protein: 3.9, carbs: 24.5, fat: 0.2, calories: 116 },
+      berenjena: { name: "Berenjena, cruda", group: "Verduras", protein: 1, carbs: 3.1, fat: 0.1, calories: 17 },
+      coliflor: { name: "Coliflor, cruda", group: "Verduras", protein: 2.4, carbs: 2.4, fat: 0.3, calories: 21 },
+
+      fresa: { name: "Fresón, crudo", group: "Frutas", protein: 0.6, carbs: 7.5, fat: 0.3, calories: 31 },
+      pera: { name: "Pera", group: "Frutas", protein: 0.6, carbs: 11, fat: 0.2, calories: 47 },
+      kiwi: { name: "Kiwi", group: "Frutas", protein: 0.6, carbs: 10.3, fat: 0.8, calories: 51 },
+      mandarina: { name: "Mandarina", group: "Frutas", protein: 0.7, carbs: 10, fat: 0.1, calories: 43 },
+      datil: { name: "Dátil seco", group: "Frutas", protein: 2.5, carbs: 69, fat: 0, calories: 286 },
+      melocoton: { name: "Melocotón", group: "Frutas", protein: 0.5, carbs: 10, fat: 0.1, calories: 42 },
+      pasas: { name: "Pasas, crudas", group: "Frutas", protein: 0.6, carbs: 65.8, fat: 2.6, calories: 279 },
+
+      aceiteGirasol: { name: "Aceite de girasol", group: "Grasas saludables", protein: 0, carbs: 0, fat: 99.9, calories: 899 },
+      mantequilla: { name: "Mantequilla", group: "Grasas saludables", protein: 0.7, carbs: 0.5, fat: 81.7, calories: 740 },
+      mantecaCerdo: { name: "Manteca de cerdo", group: "Grasas saludables", protein: 0, carbs: 0, fat: 96.9, calories: 873 }
+    });
     const state = { targets: null, entries: [] };
     const profileForm = document.getElementById("profile-form");
     const profileError = document.getElementById("profile-error");
     const foodForm = document.getElementById("food-form");
     const foodError = document.getElementById("food-error");
+    const diaryStatus = document.getElementById("diary-status");
     const foodList = document.getElementById("food-list");
+    const clearDiaryButton = document.getElementById("clear-diary");
+
+    function getConsumed() {
+      return window.NutritionEngine.sumEntries(state.entries, (entry) => foods[entry.foodId]);
+    }
+
+    function saveDiary(message) {
+      const saved = window.saveNutritionData({ targets: state.targets, entries: state.entries, totals: getConsumed() });
+      if (saved) {
+        foodError.textContent = "";
+        diaryStatus.textContent = message || "Diario guardado en este dispositivo.";
+      } else {
+        diaryStatus.textContent = "";
+        foodError.textContent = window.NutritionStorage?.getLastError() || "No se pudo guardar el diario. Revisa el almacenamiento del navegador.";
+      }
+      return saved;
+    }
 
     function formatNumber(value, decimals = 0) {
       return new Intl.NumberFormat("es", { minimumFractionDigits: 0, maximumFractionDigits: decimals }).format(value);
@@ -208,31 +315,26 @@
       const activity = Number(document.getElementById("activity").value);
       const goal = document.getElementById("goal").value;
 
-      if (!Number.isFinite(weight) || weight < 20 || weight > 350 || !Number.isFinite(height) || height < 100 || height > 250 || !Number.isInteger(age) || age < 18 || age > 100 || !sex || !Number.isFinite(activity) || !goal) {
-        profileError.textContent = "Revisa los datos: peso 20–350 kg, estatura 100–250 cm y edad 18–100 años. Completa también las selecciones.";
+      const profile = { weight, height, age, sex, activity, goal };
+      const validationError = window.NutritionEngine.validateProfile(profile);
+      if (validationError) {
+        profileError.textContent = validationError;
         return;
       }
-
-      const bmr = (10 * weight) + (6.25 * height) - (5 * age) + (sex === "male" ? 5 : -161);
-      const tdee = bmr * activity;
-      const adjustment = goal === "lose" ? 0.85 : goal === "gain" ? 1.10 : 1;
-      const calorieTarget = tdee * adjustment;
-      const proteinFactor = goal === "lose" ? 1.8 : goal === "gain" ? 2 : 1.6;
-      const protein = weight * proteinFactor;
-      const fat = (calorieTarget * 0.25) / 9;
-      const carbs = Math.max(0, (calorieTarget - (protein * 4) - (fat * 9)) / 4);
-
-      state.targets = { bmr, tdee, calorieTarget, protein, carbs, fat };
+      state.targets = window.NutritionEngine.calculateTargets(profile);
+      const { bmr, tdee, calorieTarget, protein, carbs, fat } = { ...state.targets, calorieTarget: state.targets.calories };
       animateNumber(document.getElementById("bmr-value"), bmr);
       animateNumber(document.getElementById("tdee-value"), tdee);
       animateNumber(document.getElementById("calorie-target"), calorieTarget);
       animateNumber(document.getElementById("protein-target"), protein);
       animateNumber(document.getElementById("carb-target"), carbs);
       animateNumber(document.getElementById("fat-target"), fat);
+      renderMacroGuidance(state.targets);
       document.getElementById("goal-caption").textContent = goal === "lose" ? "Déficit moderado estimado del 15%" : goal === "gain" ? "Superávit moderado estimado del 10%" : "Mantenimiento estimado";
       document.getElementById("results").classList.add("visible");
       renderMealPlan(calorieTarget);
       updateProgress();
+      saveDiary("Metas y diario guardados en este dispositivo.");
       document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -247,6 +349,7 @@
       foodForm.reset();
       renderFoodList();
       updateProgress();
+      saveDiary("Alimento guardado en tu diario.");
       document.getElementById("food-select").focus();
     });
 
@@ -269,12 +372,12 @@
         description.append(name, group);
         const gramsWrap = document.createElement("div"); gramsWrap.className = "grams-wrap";
         const gramsInput = document.createElement("input"); gramsInput.className = "grams-input"; gramsInput.type = "number"; gramsInput.min = "1"; gramsInput.max = "10000"; gramsInput.step = "1"; gramsInput.value = String(entry.grams); gramsInput.setAttribute("aria-label", `Gramos de ${food.name}`);
-        gramsInput.addEventListener("input", () => { const nextGrams = Number(gramsInput.value); if (Number.isFinite(nextGrams) && nextGrams >= 1 && nextGrams <= 10000) { entry.grams = nextGrams; foodError.textContent = ""; updateProgress(); } });
-        gramsInput.addEventListener("change", () => { const nextGrams = Number(gramsInput.value); if (!Number.isFinite(nextGrams) || nextGrams < 1 || nextGrams > 10000) { foodError.textContent = "La cantidad debe estar entre 1 y 10 000 gramos."; gramsInput.value = String(entry.grams); } else { entry.grams = nextGrams; foodError.textContent = ""; } updateProgress(); });
+        gramsInput.addEventListener("input", () => { const nextGrams = Number(gramsInput.value); if (Number.isFinite(nextGrams) && nextGrams >= 1 && nextGrams <= 10000) { entry.grams = nextGrams; foodError.textContent = ""; updateProgress(); saveDiary("Cantidad actualizada."); } });
+        gramsInput.addEventListener("change", () => { const nextGrams = Number(gramsInput.value); if (!Number.isFinite(nextGrams) || nextGrams < 1 || nextGrams > 10000) { foodError.textContent = "La cantidad debe estar entre 1 y 10 000 gramos."; gramsInput.value = String(entry.grams); } else { entry.grams = nextGrams; foodError.textContent = ""; saveDiary("Cantidad actualizada."); } updateProgress(); });
         const unit = document.createElement("span"); unit.className = "grams-unit"; unit.textContent = "g";
         gramsWrap.append(gramsInput, unit);
         const removeButton = document.createElement("button"); removeButton.className = "icon-button"; removeButton.type = "button"; removeButton.textContent = "×"; removeButton.setAttribute("aria-label", `Quitar ${food.name}`);
-        removeButton.addEventListener("click", () => { state.entries = state.entries.filter((item) => item.id !== entry.id); renderFoodList(); updateProgress(); });
+        removeButton.addEventListener("click", () => { state.entries = state.entries.filter((item) => item.id !== entry.id); renderFoodList(); updateProgress(); saveDiary("Alimento eliminado del diario."); });
         row.append(description, gramsWrap, removeButton);
         foodList.append(row);
       });
@@ -282,14 +385,11 @@
 
     function updateProgress() {
       if (!state.targets) return;
-      const consumed = state.entries.reduce((total, entry) => {
-        const food = foods[entry.foodId]; const portion = entry.grams / 100;
-        total.protein += food.protein * portion; total.carbs += food.carbs * portion; total.fat += food.fat * portion; total.calories += food.calories * portion; return total;
-      }, { protein: 0, carbs: 0, fat: 0, calories: 0 });
+      const consumed = getConsumed();
       setProgress("protein", consumed.protein, state.targets.protein, "g");
       setProgress("carb", consumed.carbs, state.targets.carbs, "g");
       setProgress("fat", consumed.fat, state.targets.fat, "g");
-      setProgress("calorie", consumed.calories, state.targets.calorieTarget, "kcal");
+      setProgress("calorie", consumed.calories, state.targets.calorieTarget || state.targets.calories, "kcal");
     }
 
     function setProgress(key, current, target, unit) {
@@ -319,6 +419,47 @@
         grid.append(card);
       });
     }
+
+    function renderMacroGuidance(targets) {
+      const proteinGuidance = targets.proteinGuidance || (targets.goal === "lose" ? "Objetivo orientativo: ≈2 g/kg" : "Rango de referencia: 0,8–1,6 g/kg");
+      const fatGuidance = targets.fatGuidance || (targets.goal === "lose" ? "Mínimo: 20% de las calorías y 0,6 g/kg" : targets.goal === "maintain" ? "20–30% de las calorías y 0,8–1,1 g/kg" : "20–35% de las calorías y 0,8–1,2 g/kg");
+      document.getElementById("protein-guidance").textContent = proteinGuidance;
+      document.getElementById("fat-guidance").textContent = fatGuidance;
+    }
+
+    const savedNutrition = window.loadNutritionData();
+    if (savedNutrition) {
+      state.targets = savedNutrition.targets;
+      state.entries = savedNutrition.entries.filter((entry) => foods[entry.foodId] && entry.grams <= 10000);
+      if (state.targets) {
+        ["bmr-value", "tdee-value", "calorie-target", "protein-target", "carb-target", "fat-target"].forEach((id, index) => {
+          const values = [state.targets.bmr, state.targets.tdee, state.targets.calories, state.targets.protein, state.targets.carbs, state.targets.fat];
+          document.getElementById(id).textContent = formatNumber(values[index]);
+        });
+        document.getElementById("goal-caption").textContent = state.targets.goal === "lose" ? "Déficit moderado estimado del 15%" : state.targets.goal === "gain" ? "Superávit moderado estimado del 10%" : "Mantenimiento estimado";
+        document.getElementById("results").classList.add("visible");
+        renderMacroGuidance(state.targets);
+        renderMealPlan(state.targets.calories);
+      }
+      renderFoodList();
+      updateProgress();
+      const count = state.entries.length;
+      diaryStatus.textContent = count
+        ? `Diario restaurado: ${count === 1 ? "1 alimento guardado" : `${count} alimentos guardados`} en este dispositivo.`
+        : "Diario de hoy listo. Los cambios se guardan automáticamente.";
+    } else {
+      diaryStatus.textContent = "Los cambios se guardan automáticamente en este dispositivo.";
+    }
+
+    clearDiaryButton?.addEventListener("click", () => {
+      if (!window.confirm("¿Borrar los alimentos registrados hoy? Esta acción no se puede deshacer.")) return;
+      state.entries = [];
+      window.clearNutritionData();
+      renderFoodList();
+      updateProgress();
+      foodError.textContent = "";
+      diaryStatus.textContent = "Diario de hoy borrado.";
+    });
   </script>
   <script src="assets/js/ui.js" defer></script>
   <script src="pwa.js"></script>

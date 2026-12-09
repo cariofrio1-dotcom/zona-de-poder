@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06080d">
+  <meta name="description" content="Arma tu rutina, registra tus marcas y consulta recomendaciones de entrenamiento por nivel en Zona de Poder.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +13,7 @@
   <title>Zona de Poder | Entrenamiento</title>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="shell">
     <header class="topbar">
       <div class="brand">
@@ -21,14 +23,14 @@
       <span class="offline-badge">Listo para tu progreso</span>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="main-title" style="grid-template-columns:minmax(0,1.4fr) minmax(220px,.7fr);align-items:center">
         <div>
           <p class="eyebrow">Entrena con intención · Progresa a tu ritmo</p>
           <h1 id="main-title">Tu fuerza. Tu siguiente nivel.</h1>
           <p class="hero-copy">Elige tu rutina, aprende la técnica y registra tus marcas con una experiencia fluida y enfocada en resultados.</p>
         </div>
-        <aside class="power-display hero-badge" aria-label="Resumen de tu entrenamiento">
+        <aside class="power-display hero-badge" aria-label="Panel de entrenamiento: resumen de tu entrenamiento">
           <div class="power-label" style="color:var(--muted);font-size:.8rem">Panel de entrenamiento</div>
           <div class="power-value" id="hero-exercise-count">12 EJ</div>
           <div class="power-caption" id="hero-level-label">Rutina lista para configurar</div>
@@ -117,6 +119,8 @@
     </main>
     <footer class="footer">Zona de Poder · Herramienta educativa de entrenamiento</footer>
   </div>
+  <script src="assets/js/exercise-media.js"></script>
+  <script src="assets/data/ejercicios-eresfitness.js"></script>
   <script>
     "use strict";
 
@@ -193,20 +197,32 @@
       })[character]);
     }
 
-    /* Enlaza la demostración oficial sin copiar ni volver a alojar su video. */
-    function demoLink(exercise) {
-      const url = exercise.sourceUrl
-        ? `https://eresfitness.com${exercise.sourceUrl}`
-        : `https://eresfitness.com/ejercicios?search=${encodeURIComponent(exercise.sourceName)}`;
-      return `<a class="demo-link" href="${url}" target="_blank" rel="noopener noreferrer"
-        aria-label="Abrir en EresFitness: ${escapeHtml(exercise.sourceName)}">
-        <span class="demo-icon" aria-hidden="true">▶</span>
-        <span class="demo-copy">
-          <strong>Ver demostración oficial</strong>
-          <small>${escapeHtml(exercise.sourceName)}</small>
-        </span>
-        <span class="demo-arrow" aria-hidden="true">ERESFITNESS ↗</span>
-      </a>`;
+    function exerciseWithMedia(exercise) {
+      const normalize = (value) => String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      const catalog = Array.isArray(window.eresfitnessExercises) ? window.eresfitnessExercises : [];
+      const mediaCatalogIds = {
+        "push-up": "flexiones-de-brazo-pecho",
+        "pull-up": "dominadas-agarre-ancho",
+        "barbell-row": "remo-con-barra-agarre-prono",
+        "face-pull": "remo-a-la-cara-con-cuerda-en-polea-alta",
+        "reverse-fly": "elevaciones-posteriores-con-mancuernas",
+        "romanian-deadlift": "peso-muerto-rumano-con-barra",
+        "leg-curl": "curl-femoral-tumbado-en-maquina",
+        "calf-raise": "levantamiento-de-pantorrillas-de-pie"
+      };
+      const sourceSlug = String(exercise.sourceUrl || "").split("/").filter(Boolean).pop();
+      const sourceName = normalize(exercise.sourceName);
+      const exerciseName = normalize(exercise.name);
+      const matchingExercise = catalog.find((item) => item.id === mediaCatalogIds[exercise.id]) ||
+        catalog.find((item) => item.id === sourceSlug) ||
+        catalog.find((item) => normalize(item.name) === sourceName) ||
+        catalog.find((item) => normalize(item.name) === exerciseName);
+      return { ...(matchingExercise || {}), ...exercise };
     }
 
     /* Genera la tarjeta y prescripción de cada ejercicio según experiencia y tipo. */
@@ -216,8 +232,9 @@
       const rest = isCompound ? prescription.compoundRest : prescription.isolationRest;
       const typeLabel = isCompound ? "Compuesto" : "Aislado";
       const typeClass = isCompound ? "type-compound" : "type-isolation";
+      const mediaExercise = exerciseWithMedia(exercise);
       return `<article class="exercise-card">
-        ${demoLink(exercise)}
+        ${window.ExerciseMedia.render(mediaExercise)}
         <div class="exercise-body">
           <div class="exercise-meta">
             <span class="type-pill ${typeClass}">${typeLabel}</span>
@@ -231,7 +248,6 @@
             <div class="prescription-item"><span class="prescription-label">Descanso entre series</span><span class="prescription-value">${rest}</span></div>
             <div class="prescription-item"><span class="prescription-label">Pausa entre ejercicios</span><span class="prescription-value">${prescription.between}</span></div>
           </div>
-          <p class="animation-note">${exercise.sourceUrl ? "La demostración se abre en la página oficial de EresFitness." : "Abre la búsqueda de este ejercicio en EresFitness para consultar si hay una demostración disponible."}</p>
         </div>
         <div class="card-remove"><button class="icon-button" type="button" data-remove-exercise="${escapeHtml(exercise.id)}" aria-label="Quitar ${escapeHtml(exercise.name)} de esta rutina">Quitar de la rutina</button></div>
       </article>`;

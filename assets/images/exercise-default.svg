@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Demostración de ejercicio</title>
+  <desc id="description">Ilustración de una persona entrenando con pesas.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111b2b"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#7cf7c2"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#background)"/>
+  <circle cx="320" cy="180" r="118" fill="#7cf7c2" opacity=".06"/>
+  <path d="M142 286h356" fill="none" stroke="#718096" stroke-linecap="round" stroke-width="8" opacity=".55"/>
+  <circle cx="319" cy="105" r="23" fill="url(#accent)"/>
+  <path d="m306 132-30 61 47 28 24-54-17-35z" fill="#7cf7c2"/>
+  <path d="m306 143-57 28-43-10m119-23 53 24 42-19" fill="none" stroke="#b6ffe3" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+  <path d="m321 218-54 32-37 34m93-57 55 27 38 29" fill="none" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+  <path d="M198 149v25m-10-19h20m238-20v25m-10-19h20" fill="none" stroke="#a78bfa" stroke-linecap="round" stroke-width="9"/>
+  <path d="M229 295h-35m170-1h-35" fill="none" stroke="#7cf7c2" stroke-linecap="round" stroke-width="10"/>
+</svg>

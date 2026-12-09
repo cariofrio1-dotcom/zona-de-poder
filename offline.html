@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="description" content="Pantalla sin conexión de Zona de Poder: accede a tus diarios y calculadoras guardadas en el dispositivo.">
+  <meta name="robots" content="noindex">
+  <title>Sin conexión · Zona de Poder</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#1b3b35,#0b0f17 65%);color:#f4f7f5;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .card{width:min(560px,100%);padding:clamp(24px,6vw,48px);border:1px solid #ffffff24;border-radius:24px;background:#ffffff0c;box-shadow:0 24px 80px #0006;backdrop-filter:blur(18px)}
+    .icon{display:grid;width:56px;height:56px;place-items:center;border-radius:16px;background:#84cc1622;font-size:1.9rem}
+    h1{margin:.5em 0 .25em;color:#bef264;font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;letter-spacing:-.04em}
+    p{color:#c6d0ca;margin:0 0 12px}
+    ul{margin:16px 0;padding-left:20px;color:#c6d0ca;font-size:.92rem}
+    a,button{display:inline-block;margin:6px 8px 0 0;padding:12px 18px;border:0;border-radius:12px;background:#84cc16;color:#10200b;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+    a.secondary,button.secondary{background:#ffffff14;color:#eef4ee;box-shadow:inset 0 0 0 1px #ffffff2e}
+    a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .status{margin-top:18px;color:#9fb0a6;font-size:.82rem}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon" aria-hidden="true">⚡</div>
+    <h1>Entrena también sin señal.</h1>
+    <p>Esta página no está guardada todavía. Vuelve a una zona con conexión para cargarla. Tus diarios y metas guardados en este dispositivo siguen disponibles.</p>
+    <ul>
+      <li>Calculadora de calorías y macros: funciona sin conexión.</li>
+      <li>Diario de alimentos: se guarda por día en tu dispositivo.</li>
+      <li>Rutinas y progreso: disponibles si ya los abriste antes.</li>
+    </ul>
+    <a href="./index.html">Ir al inicio guardado</a>
+    <a class="secondary" href="./MACROS.html">Calculadora de macros</a>
+    <a class="secondary" href="./calculadoradecalorias.html">Mi diario clásico</a>
+    <p><button class="secondary" type="button" id="retry">Reintentar conexión</button></p>
+    <p class="status" id="status" role="status" aria-live="polite">Estás sin conexión. La app volverá a estar completa cuando recuperes la señal.</p>
+  </main>
+  <script>
+    (() => {
+      const status = document.getElementById("status");
+      const sync = () => {
+        status.textContent = navigator.onLine
+          ? "Conexión recuperada. Ya puedes volver a cargar la app completa."
+          : "Estás sin conexión. La app volverá a estar completa cuando recuperes la señal.";
+      };
+      window.addEventListener("online", sync);
+      window.addEventListener("offline", sync);
+      document.getElementById("retry").addEventListener("click", () => window.location.reload());
+      sync();
+    })();
+  </script>
+</body>
+</html>

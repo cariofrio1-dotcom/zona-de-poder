@@ -10,7 +10,7 @@
   <meta property="og:title" content="Zona de Poder | Entrenamiento">
   <meta property="og:description" content="Rutinas personalizadas, seguimiento de progreso, nutrición y más de 600 ejercicios con video. Entrena con propósito.">
   <meta property="og:url" content="https://zona-de-poder-six.vercel.app/">
-  <meta property="og:image" content="https://zona-de-poder-six.vercel.app/David_laid_desktop.jpg">
+  <meta property="og:image" content="https://zona-de-poder-six.vercel.app/David_laid_desktop-1600.jpg">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zona de Poder | Entrenamiento">
@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="David_laid_desktop-1600.webp" type="image/webp" fetchpriority="high">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
@@ -171,11 +172,11 @@
     .prescription-item { padding: 8px 9px; border: 1px solid rgba(57,48,74,.8); border-radius: 9px; background: rgba(9,5,14,.4); }
     .prescription-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .6rem; font-weight: 700; text-transform: uppercase; }
     .prescription-value { color: var(--text); font-size: .75rem; font-weight: 800; }
-    .video-link { display: flex; min-height: 39px; align-items: center; justify-content: center; gap: 7px; margin-top: auto; padding: 9px; border-top: 1px solid var(--line); color: var(--purple-light); background: rgba(168,85,247,.07); font-size: .72rem; font-weight: 750; transition: background .18s; }
-    .video-link:hover { background: rgba(168,85,247,.18); }
-    .exercise-demo { position: relative; margin-top: auto; border-top: 1px solid var(--line); background: #05030a; aspect-ratio: 1 / 1; overflow: hidden; }
-    .exercise-demo video { display: block; width: 100%; height: 100%; object-fit: contain; background: #05030a; }
-    .member-exercise .exercise-demo { margin-top: 10px; border: 1px solid rgba(168,85,247,.24); border-radius: 12px; }
+    .exercise-media { position: relative; width: 100%; margin-top: 0; overflow: hidden; border-radius: 14px; background: #0b1018; }
+    .exercise-demo { position: relative; margin: 0; background: #0b1018; aspect-ratio: 16 / 9; overflow: hidden; }
+    .exercise-demo video, .exercise-demo iframe, .exercise-demo img { display: block; width: 100%; height: 100%; border: 0; background: #0b1018; object-fit: cover; }
+    .exercise-media-tag { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: #fff; background: rgba(5,3,10,.55); backdrop-filter: blur(8px); font-size: .58rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+    .member-exercise .exercise-media { margin-top: 10px; border: 1px solid rgba(168,85,247,.24); border-radius: 12px; overflow: hidden; }
     .remove-button { align-self: flex-end; margin: 0 12px 12px; padding: 5px 8px; border: 0; border-radius: 7px; color: var(--muted); background: transparent; font-size: .67rem; }
     .remove-button:hover { color: var(--red); background: rgba(255,140,157,.08); }
     .empty-state { padding: 21px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: .8rem; line-height: 1.5; text-align: center; }
@@ -202,6 +203,9 @@
     canvas { display: block; width: 100%; height: 260px; }
     .chart-tooltip { position: absolute; z-index: 2; display: none; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: #100c17; box-shadow: 0 5px 18px rgba(0,0,0,.3); font-size: .7rem; pointer-events: none; white-space: nowrap; }
     .chart-caption { margin: 5px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.45; }
+    .chart-table-wrap { margin-top: 6px; }
+    #annual-chart { border-radius: 12px; }
+    #annual-chart:focus-visible { outline: 2px solid #c084fc; outline-offset: 4px; }
     .history { max-height: 280px; overflow: auto; margin-top: 14px; }
     .history table { width: 100%; border-collapse: collapse; text-align: left; }
     .history th { position: sticky; top: 0; padding: 8px; color: var(--muted); background: var(--surface); font-size: .65rem; }
@@ -425,8 +429,6 @@
     .exercise-header { border-color: rgba(245,247,250,.08); background: rgba(255,255,255,.025); }
     .exercise-icon { border-color: rgba(88,169,245,.22); color: #8CC8FF; background: rgba(0,87,168,.17); }
     .exercise-meta strong { color: #A7D4FF; }
-    .video-link { border-color: rgba(245,247,250,.08); color: #8CC8FF; background: rgba(0,87,168,.1); transition: color .25s,background .25s; }
-    .video-link:hover { color: #fff; background: rgba(0,87,168,.25); }
     .remove-button:hover { color: #FF7772; }
     .delete-exercise { border-color: rgba(229,57,53,.28); color: #FF7772; background: rgba(198,40,40,.08); }
     .delete-exercise:hover { border-color: #E53935; background: rgba(198,40,40,.16); }
@@ -1063,8 +1065,6 @@
       transition: transform .35s ease,filter .35s ease;
     }
     .exercise-card:hover .prescription-item::after { filter: brightness(1.35); transform: scaleX(1); }
-    .video-link { color: #d0bfff; background: rgba(139,92,246,.1); }
-    .video-link:hover { background: rgba(139,92,246,.23); }
     .habit-day[open] { border-color: rgba(196,181,253,.45); background: linear-gradient(145deg,rgba(41,36,68,.5),rgba(12,14,26,.84)); }
     .habit-progress-fill, .scroll-progress { background: linear-gradient(90deg,#5b21b6,#8b5cf6,#c4b5fd,#fff); }
     .scroll-progress { box-shadow: 0 0 16px rgba(139,92,246,.55); }
@@ -1677,8 +1677,6 @@
     }
     .program-level-card::before, .program-routine-card::before { background: linear-gradient(180deg,#E53935,#0057A8,#60A5FA); box-shadow: 0 0 18px rgba(0,87,168,.55); }
     .day-tab.active { border-color: #60A5FA; background: linear-gradient(120deg,rgba(0,59,115,.48),rgba(0,87,168,.2)); box-shadow: 0 0 24px rgba(0,87,168,.22); }
-    .video-link { color: #BFDBFE; background: rgba(0,87,168,.13); }
-    .video-link:hover { background: rgba(0,87,168,.24); }
     .scroll-progress, .habit-progress-fill { background: linear-gradient(90deg,#003B73,#0057A8,#60A5FA,#E53935); }
     .scroll-progress { box-shadow: 0 0 16px rgba(0,87,168,.55); }
     .platform-stats {
@@ -2091,9 +2089,6 @@
       .section-divider::after, .section-divider-line::after { animation: none; }
     }
   </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/premium.css">
   <style id="premium-overrides">
     body { background-attachment: fixed; }
@@ -2518,7 +2513,10 @@
       border-radius: 0;
       background:
         linear-gradient(90deg, rgba(8,7,12,.92) 0%, rgba(8,7,12,.75) 50%, rgba(8,7,12,.88) 100%),
-        url("David_laid_desktop.jpg") center / cover no-repeat !important;
+        url("David_laid_desktop-1600.jpg") center / cover no-repeat !important;
+      background-image:
+        linear-gradient(90deg, rgba(8,7,12,.92) 0%, rgba(8,7,12,.75) 50%, rgba(8,7,12,.88) 100%),
+        image-set(url("David_laid_desktop-1600.webp") type("image/webp"), url("David_laid_desktop-1600.jpg") type("image/jpeg")) !important;
       box-shadow: none !important;
     }
     #account-access.membership-panel::before { display: none; }
@@ -2682,7 +2680,10 @@
     :root[data-theme="light"] #account-access.membership-panel {
       background:
         linear-gradient(90deg, rgba(8,7,12,.78) 0%, rgba(8,7,12,.52) 50%, rgba(8,7,12,.78) 100%),
-        url("David_laid_desktop.jpg") center / cover no-repeat !important;
+        url("David_laid_desktop-1600.jpg") center / cover no-repeat !important;
+      background-image:
+        linear-gradient(90deg, rgba(8,7,12,.78) 0%, rgba(8,7,12,.52) 50%, rgba(8,7,12,.78) 100%),
+        image-set(url("David_laid_desktop-1600.webp") type("image/webp"), url("David_laid_desktop-1600.jpg") type("image/jpeg")) !important;
     }
     :root[data-theme="light"] #account-access .membership-access-content {
       border-color: rgba(17,24,39,.1);
@@ -3136,7 +3137,7 @@
       box-shadow: 0 0 24px rgba(255,42,133,.3) !important;
       color: #fff !important;
     }
-    .video-link, .module-link, .category-badge, .bmi-score strong, .habit-progress,
+    .module-link, .category-badge, .bmi-score strong, .habit-progress,
     .program-exercises li strong { color: #d8b4fe; }
     .program-level-card.is-open, .program-routine-card.is-open {
       border-color: rgba(255,42,133,.46) !important;
@@ -3721,8 +3722,17 @@
     #student-routine-view .exercise-groups { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; width:100%; max-width:1240px; margin:0 auto; }
     #student-routine-view .exercise-group { width:100%; min-width:0; }
     #student-routine-view .routine-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:24px; width:100%; }
-    #student-routine-view .exercise-card { min-width:0; padding:20px; border:1px solid rgba(168,85,247,.22); border-radius:20px; background:rgba(15,11,28,.85); box-shadow:0 14px 34px rgba(0,0,0,.2); transition:transform .25s,border-color .25s,box-shadow .25s; }
-    #student-routine-view .exercise-card:hover { transform:translateY(-3px); border-color:rgba(255,42,133,.48); box-shadow:0 18px 38px rgba(0,0,0,.28),0 0 24px rgba(168,85,247,.12); }
+    #student-routine-view .exercise-card { min-width:0; padding:0; overflow:hidden; border:1px solid rgba(168,85,247,.26); border-radius:22px; background:linear-gradient(155deg,rgba(28,20,46,.92),rgba(9,7,18,.96)); box-shadow:0 18px 44px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.05); backdrop-filter:blur(16px); transition:transform .25s,border-color .25s,box-shadow .25s; }
+    #student-routine-view .exercise-card:hover { transform:translateY(-4px); border-color:rgba(255,42,133,.52); box-shadow:0 22px 52px rgba(0,0,0,.34),0 0 28px rgba(168,85,247,.14); }
+    #student-routine-view .exercise-header { padding:16px 18px; border-bottom:0; background:linear-gradient(180deg,rgba(255,255,255,.045),transparent); }
+    #student-routine-view .exercise-title h5 { font-size:1rem; line-height:1.35; }
+    #student-routine-view .exercise-icon { width:44px; height:44px; border-radius:14px; background:linear-gradient(145deg,rgba(255,42,133,.22),rgba(168,85,247,.18)); box-shadow:0 0 18px rgba(255,42,133,.12); }
+    #student-routine-view .exercise-media { margin-top:0; border-top:0; border-bottom:1px solid rgba(255,255,255,.07); }
+    #student-routine-view .exercise-demo { aspect-ratio:16 / 9; }
+    #student-routine-view .exercise-demo img, #student-routine-view .exercise-demo video { transition:transform .65s cubic-bezier(.2,.75,.2,1); }
+    #student-routine-view .exercise-card:hover .exercise-demo img, #student-routine-view .exercise-card:hover .exercise-demo video { transform:scale(1.035); }
+    #student-routine-view .exercise-body { padding:16px 18px 18px; gap:12px; }
+    #student-routine-view .exercise-desc { font-size:.78rem; }
     #student-routine-view .prescription { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     #student-routine-view .prescription-item { min-width:0; padding:12px 14px; border:1px solid rgba(255,255,255,.07); border-radius:12px; background:rgba(255,255,255,.035); text-align:left; }
     #student-routine-view .prescription-label { display:block; color:#a8a2b4; font-size:.68rem; line-height:1.2; white-space:nowrap; }
@@ -3845,7 +3855,7 @@
       .student-dashboard-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:5px; }
       .student-dashboard-tab { min-width:0; min-height:48px; justify-content:center; padding:7px 8px; font-size:.68rem; line-height:1.2; text-align:center; }
       #student-routine-view .routine-grid { grid-template-columns:minmax(0,1fr); }
-      #student-routine-view .exercise-card { padding:15px; }
+      #student-routine-view .exercise-card { padding:0; }
       #student-routine-view .exercise-timer { align-items:stretch; flex-direction:column; gap:10px; }
       #student-routine-view .exercise-timer-actions { flex-wrap:wrap; justify-content:flex-start; }
       #student-routine-view .exercise-timer-actions .member-button { flex:1 1 auto; min-height:40px; }
@@ -3877,10 +3887,18 @@
       .topbar .nav-cta { max-width:92px; padding-inline:7px; font-size:.57rem; }
       .student-dashboard-tab { font-size:.62rem; }
       #student-routine-view .prescription { gap:7px; }
+    @media (max-width:720px) {
+      #account-access.membership-panel,
+      :root[data-theme="light"] #account-access.membership-panel {
+        background-image:
+          linear-gradient(90deg, rgba(8,7,12,.9) 0%, rgba(8,7,12,.72) 50%, rgba(8,7,12,.9) 100%),
+          image-set(url("David_laid_desktop-900.webp") type("image/webp"), url("David_laid_desktop-900.jpg") type("image/jpeg")) !important;
+      }
     }
-</style>
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-app">Saltar al contenido principal</a>
   <div class="background-glow" aria-hidden="true"></div>
   <div class="energy-field" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -3889,7 +3907,7 @@
   <div class="shell">
     <!-- Navegación principal a las secciones existentes. -->
     <header class="topbar">
-      <button class="nav-toggle drawer-trigger" type="button" aria-label="Abrir menu de herramientas" aria-expanded="false" aria-controls="main-navigation"><span class="nav-toggle-lines" aria-hidden="true"></span><span>Men&uacute; / Herramientas</span></button>
+      <button class="nav-toggle drawer-trigger" type="button" aria-label="Menú / Herramientas: abrir menú de herramientas" aria-expanded="false" aria-controls="main-navigation"><span class="nav-toggle-lines" aria-hidden="true"></span><span>Men&uacute; / Herramientas</span></button>
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 48 48" role="img">
@@ -3916,7 +3934,7 @@
 <a class="drawer-link" href="#weekly-routines" data-zp-view="view-routines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12"/></svg><span>05 &#183; Tus Rutinas Semanales</span></a>
 <a class="drawer-link" href="#progress-section" data-zp-view="view-progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg><span>06 &#183; Progreso Anual de Cargas</span></a>
 <p class="drawer-category">COACHING &amp; NUTRICI&#211;N</p><a class="drawer-link" href="#coach-panel" data-zp-view="view-coach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zM17 5a3 3 0 0 1 0 6"/></svg><span>Gesti&#243;n de Alumnos (Asignar rutinas)</span></a>
-<a class="drawer-link" href="MACROS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 7-8 11-8 11Z"/></svg><span>Ir a NutriBalance &#8599;</span></a><a class="drawer-link" href="calculadoradecalorias.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg><span>Calculadora de calorias</span></a></nav><a class="drawer-workout" href="#weekly-routines" data-zp-view="view-routines"><span><strong>Rutina de hoy</strong><small>4 ejercicios</small></span><b class="drawer-play">&#9654;</b></a><div class="drawer-account"><span class="drawer-avatar">Z</span><span><strong>Zona de Poder</strong><small>Panel personal activo</small></span></div></aside>
+<a class="drawer-link" href="MACROS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 7-8 11-8 11Z"/></svg><span>Ir a NutriBalance &#8599;</span></a><a class="drawer-link" href="MACROS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg><span>Calculadora de calorías y macros</span></a></nav><a class="drawer-workout" href="#weekly-routines" data-zp-view="view-routines"><span><strong>Rutina de hoy</strong><small>4 ejercicios</small></span><b class="drawer-play">&#9654;</b></a><div class="drawer-account"><span class="drawer-avatar">Z</span><span><strong>Zona de Poder</strong><small>Panel personal activo</small></span></div></aside>
     <section class="panel panel-pad membership-panel" id="membership-setup-note">
       <div class="section-head"><div><span class="step">Acceso de alumnos · Próxima activación</span><h2>Cuentas y rutinas privadas</h2><p>Esta aplicación aún no está conectada a un servidor de usuarios. Para activar el registro y las rutinas privadas, configura el proyecto Supabase y aplica el esquema incluido.</p></div></div>
       <div class="notice membership-config-note">
@@ -3930,7 +3948,7 @@
         Hasta que se aplique el SQL, el registro permanece bloqueado para evitar cuentas incompletas. La clave insertada es pública; nunca agregues una clave <code>service_role</code> al HTML.
       </div>
     </section>
-    <section class="panel panel-pad membership-panel" id="account-access" hidden aria-labelledby="membership-title">
+    <section class="panel panel-pad membership-panel" id="account-access" role="main" hidden aria-labelledby="membership-title">
       <div class="membership-access-layout">
         <aside class="membership-visual">
           <div class="membership-hero-copy">
@@ -3987,9 +4005,9 @@
             <article class="student-summary-card student-summary-calories"><span class="student-summary-icon" aria-hidden="true">&#128293;</span><div><small>CALOR&#205;AS DE HOY</small><strong><span id="student-calorie-summary">0</span> / <span id="student-calorie-goal-summary">2,200</span> kcal</strong><button class="student-quick-log" type="button" data-open-nutrition>+ Registrar comida</button></div></article>
           </div>
         </div>
-        <nav class="student-dashboard-tabs" aria-label="Secciones de tu panel">
+        <nav class="student-dashboard-tabs" role="tablist" aria-label="Secciones de tu panel">
           <button class="student-dashboard-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="student-routine-view" data-student-panel="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6M4 3v4a2 2 0 0 0 4 0V3M6 9v12M16 3v18M16 3c2.5 2 4 4.5 4 7v2h-4"/></svg> Mi Rutina Semanal</button>
-          <button class="student-dashboard-tab" type="button" role="tab" aria-selected="false" aria-controls="student-nutrition-view" data-student-panel="nutrition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.5-2.7 7-6.4 7-10.4A7 7 0 0 0 5 11.6C5 15.6 7.5 19.3 12 22Z"/><path d="M12 21c-.4-5.4 1.2-9.3 4.8-12.2M11.8 14.3l-4-3.1"/></svg> Calor&#237;as &amp; Macros Hoy</button>
+          <button class="student-dashboard-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="student-nutrition-view" data-student-panel="nutrition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.5-2.7 7-6.4 7-10.4A7 7 0 0 0 5 11.6C5 15.6 7.5 19.3 12 22Z"/><path d="M12 21c-.4-5.4 1.2-9.3 4.8-12.2M11.8 14.3l-4-3.1"/></svg> Calor&#237;as &amp; Macros Hoy</button>
         </nav>
         <div id="student-routine-view" class="student-dashboard-view" data-student-dashboard-panel="routine" role="tabpanel">
         <div class="section-head"><div><span class="step">01 · Programa semanal</span><h2 id="student-dashboard-title">Tus rutinas</h2><p id="student-routine-updated">Selecciona un día para consultar los ejercicios que te asignó tu entrenador.</p></div></div>
@@ -4071,8 +4089,8 @@
         </div>
         <div class="hero-visual hero-visual-premium">
           <div class="hero-art" aria-hidden="true">
-            <video id="hero-main-video" class="hero-center-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-poster.webp" tabindex="-1">
-              <source src="assets/videos/gym-bg.mp4" type="video/mp4">
+            <video id="hero-main-video" class="hero-center-video" muted loop playsinline preload="none" poster="assets/images/hero-poster.webp" tabindex="-1" data-lazy-video>
+              <source data-src="assets/videos/gym-bg.mp4" type="video/mp4">
             </video>
             <span class="hero-art-grid"></span>
             <svg class="hero-art-mark" viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -4111,7 +4129,7 @@
             </svg>
           </div>
           <span class="hero-art-caption">Disciplina · Constancia · Progreso</span>
-          <a class="hero-badge hero-badge-premium" href="#weekly-routines" data-zp-view="view-routines" aria-label="Abrir tus rutinas semanales"><span class="hero-badge-label">Tu semana de entrenamiento</span><strong id="hero-exercise-count">18 ejercicios</strong><small id="hero-day">Selecciona un día para comenzar</small><div class="hero-badge-meta"><span>01 · Enfoque</span><span>02 · Intensidad</span></div></a>
+          <a class="hero-badge hero-badge-premium" href="#weekly-routines" data-zp-view="view-routines" aria-label="Tu semana de entrenamiento: abrir tus rutinas semanales"><span class="hero-badge-label">Tu semana de entrenamiento</span><strong id="hero-exercise-count">18 ejercicios</strong><small id="hero-day">Selecciona un día para comenzar</small><div class="hero-badge-meta"><span>01 · Enfoque</span><span>02 · Intensidad</span></div></a>
         </div>
         <aside class="hero-feature-rail" aria-label="Lo que encontrarás en Zona de Poder">
           <a class="hero-feature-item" href="#training-programs" data-zp-view="view-programs"><span aria-hidden="true">✦</span><span><strong>Planes inteligentes</strong><small>Diseñados para tu objetivo</small></span></a>
@@ -4155,15 +4173,15 @@
         </div>
         <div class="motivation-grid">
           <figure class="motivation-card">
-            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-poster.webp"><source src="assets/videos/video-constancia.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
+            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" muted loop playsinline preload="none" poster="assets/images/hero-poster.webp" data-lazy-video><source data-src="assets/videos/video-constancia.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
             <figcaption><span class="motivation-tag">Un día a la vez</span><strong>La fuerza también se construye volviendo.</strong><small>Empieza donde estás. El progreso llega con paciencia.</small></figcaption>
           </figure>
           <figure class="motivation-card">
-            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-poster.webp"><source src="assets/videos/video-tecnica.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
+            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" muted loop playsinline preload="none" poster="assets/images/hero-poster.webp" data-lazy-video><source data-src="assets/videos/video-tecnica.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
             <figcaption><span class="motivation-tag">Enfoque</span><strong>Una repetición más. Con buena técnica.</strong><small>Tu proceso no necesita comparaciones.</small></figcaption>
           </figure>
           <figure class="motivation-card">
-            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-poster.webp"><source src="assets/videos/video-progreso.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
+            <div class="motivation-media" aria-hidden="true"><video class="motivation-video" muted loop playsinline preload="none" poster="assets/images/hero-poster.webp" data-lazy-video><source data-src="assets/videos/video-progreso.mp4" type="video/mp4"></video><span class="motivation-video-shade"></span></div>
             <figcaption><span class="motivation-tag">Tu progreso</span><strong>Hazlo por la persona en quien te conviertes.</strong><small>Descanso, constancia y movimiento cuentan.</small></figcaption>
           </figure>
         </div>
@@ -4400,13 +4418,13 @@
             <div class="builder">
               <div class="field"><label for="exercise-search">Buscar ejercicio</label><input id="exercise-search" type="search" placeholder="Ej: sentadilla, bíceps, press..." autocomplete="off"></div>
               <div class="field"><label for="exercise-catalog">Ejercicio</label><select id="exercise-catalog" name="exercise" required></select><span class="help">El grupo muscular se asigna desde la ficha del ejercicio.</span></div>
-              <button class="button" type="submit">ï¼‹ Agregar al día</button>
+              <button class="button" type="submit">＋ Agregar al día</button>
             </div>
             <p class="message" id="routine-message" role="alert" aria-live="polite"></p>
           </form>
           <div class="divider"></div>
           <details>
-            <summary style="color:var(--purple-light);font-size:.83rem;font-weight:750;cursor:pointer">ï¼‹ Crear un ejercicio personalizado</summary>
+            <summary style="color:var(--purple-light);font-size:.83rem;font-weight:750;cursor:pointer">＋ Crear un ejercicio personalizado</summary>
             <form id="create-exercise-form" style="margin-top:15px" novalidate>
               <div class="custom-builder">
                 <div class="field"><label for="custom-name">Nombre</label><input id="custom-name" name="name" type="text" minlength="2" maxlength="80" placeholder="Ej. Press de pecho en máquina" required></div>
@@ -4417,7 +4435,8 @@
                 <div class="field"><label for="custom-reps">Repeticiones o duración</label><input id="custom-reps" name="reps" type="text" maxlength="30" value="8–12 reps" placeholder="Ej. 8–12 reps o 30 s" required></div>
                 <div class="field"><label for="custom-rest">Descanso entre series (segundos)</label><input id="custom-rest" name="rest" type="number" min="0" max="3600" step="1" value="90" required></div>
                 <div class="field"><label for="custom-macro">Macropausa (minutos)</label><input id="custom-macro" name="macro" type="number" min="0" max="60" step="0.5" value="2" required></div>
-                <div class="field wide"><label for="custom-video">Enlace demostrativo (opcional)</label><input id="custom-video" name="video" type="url" placeholder="https://..."><span class="help">Debe ser un enlace HTTPS válido.</span></div>
+                <div class="field wide"><label for="custom-video">Video demostrativo (opcional)</label><input id="custom-video" name="video" type="url" placeholder="https://... (YouTube, Shorts, Vimeo o MP4)"><span class="help">Debe ser un enlace HTTPS válido.</span></div>
+                <div class="field wide"><label for="custom-image">Imagen demostrativa (opcional)</label><input id="custom-image" name="imageUrl" type="url" placeholder="https://... (JPG, PNG o WebP)"><span class="help">Se muestra cuando el ejercicio no tiene video.</span></div>
               </div>
               <div class="form-actions"><button class="button button-secondary" type="submit">Guardar ejercicio y agregarlo a este día</button></div>
               <p class="message" id="create-message" role="alert" aria-live="polite"></p>
@@ -4462,8 +4481,17 @@
               <div class="field"><label for="chart-year">Año</label><select id="chart-year"></select></div>
             </div>
             <h3 id="chart-title" class="sr-only">Gráfico de progreso por mes</h3>
-            <div class="chart-wrap" id="chart-wrap"><canvas id="annual-chart" role="img" aria-label="Gráfico anual interactivo de cargas">Registra pesos para ver el gráfico de progreso mensual.</canvas><div class="chart-tooltip" id="chart-tooltip" role="status"></div></div>
+            <div class="chart-wrap" id="chart-wrap"><canvas id="annual-chart" role="img" tabindex="0" aria-describedby="chart-caption chart-keyboard-help" aria-label="Gráfico anual interactivo de cargas">Registra pesos para ver el gráfico de progreso mensual.</canvas><div class="chart-tooltip" id="chart-tooltip" role="status"></div></div>
             <p class="chart-caption" id="chart-caption">Registra una marca para comenzar a visualizar el progreso.</p>
+            <p class="chart-caption" id="chart-keyboard-help">Con el gráfico enfocado, usa las flechas izquierda y derecha (o Inicio y Fin) para recorrer los meses con marcas.</p>
+            <div class="chart-table-wrap">
+              <table id="chart-data-table" class="sr-only">
+                <caption id="chart-table-caption">Datos del gráfico de progreso mensual</caption>
+                <thead><tr><th scope="col">Mes</th><th scope="col">Mejor carga (kg)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p id="chart-announcer" class="sr-only" role="status" aria-live="polite"></p>
           </section>
         </div>
       </section>
@@ -4490,9 +4518,12 @@
           <div class="field"><label for="coach-exercise-cycles">Ciclos por serie</label><input id="coach-exercise-cycles" name="cycles" type="number" min="1" max="20" step="1" value="4" required></div>
           <div class="field"><label for="coach-exercise-set-rest">Macropausa entre series (seg)</label><input id="coach-exercise-set-rest" name="setRestSeconds" type="number" min="0" max="3600" step="1" value="180" required></div>
           <div class="field"><label for="coach-exercise-muscle">Grupo muscular</label><input id="coach-exercise-muscle" name="muscle" type="text" maxlength="60" placeholder="Piernas" required></div>
+          <div class="field"><label for="coach-exercise-type">Categoría</label><input id="coach-exercise-type" name="type" type="text" maxlength="60" placeholder="Compuesto, Aislado, Peso corporal…" value="Personalizado"></div>
           <div class="field wide"><label for="coach-exercise-notes">Indicaciones (opcional)</label><textarea id="coach-exercise-notes" name="notes" maxlength="400" placeholder="Técnica, carga o indicaciones para este alumno"></textarea></div>
           <div class="field"><label for="coach-exercise-cooldown">Enfriamiento al final (seg)</label><input id="coach-exercise-cooldown" name="cooldownSeconds" type="number" min="0" max="3600" step="1" value="0" required></div>
           <div class="field wide"><label for="coach-exercise-video">Video HTTPS (opcional)</label><input id="coach-exercise-video" name="videoUrl" type="url" placeholder="https://..."></div>
+          <div class="field wide"><label for="coach-exercise-image">Imagen demostrativa HTTPS (opcional)</label><input id="coach-exercise-image" name="imageUrl" type="url" placeholder="Se toma automáticamente del catálogo al elegir un ejercicio"></div>
+          <input id="coach-exercise-catalog-id" name="catalogId" type="hidden" value="">
           <div class="member-editor-actions"><button class="member-button member-button-secondary" type="submit">&#43; Agregar ejercicio al d&#237;a</button><button class="member-button" id="coach-save-routine" type="button">Guardar rutina del alumno</button></div>
         </form>
         <p class="member-message" id="coach-message" role="status" aria-live="polite"></p>
@@ -4503,6 +4534,7 @@
     <footer class="footer">Zona de Poder · Entrenamiento con constancia, técnica y propósito.</footer>
   </div>
 
+  <script src="assets/js/exercise-media.js"></script>
   <script>
     "use strict";
 
@@ -4529,112 +4561,9 @@
       { id: "lateral-raise", name: "Elevación lateral", type: "Aislado", muscle: "Deltoides laterales", description: "Eleva las mancuernas a los lados hasta la altura de los hombros, sin balancear el tronco.", videoUrl: "https://videos.eresfitness.com/videos/03341205-Dumbbell-Lateral-Raise_shoulder-flat.mp4", thumb: "https://videos.eresfitness.com/thumbnails/03341205-Dumbbell-Lateral-Raise_shoulder-flat0.webp", series: "3 series", reps: "12–15 reps", rest: "60 seg", macro: "90 seg" },
       { id: "triceps-extension", name: "Extensión de tríceps en polea", type: "Aislado", muscle: "Tríceps", description: "Mantén los codos junto al cuerpo y extiende los antebrazos; vuelve a la posición inicial lentamente.", videoUrl: "https://videos.eresfitness.com/videos/02001205-Cable-Pushdown-with-rope-attachment_Upper-Arms-flat_GREEN.mp4", thumb: "https://videos.eresfitness.com/thumbnails/02001205-Cable-Pushdown-with-rope-attachment_Upper-Arms-flat_GREEN0.webp", series: "3 series", reps: "10–15 reps", rest: "60 seg", macro: "90 seg" }
     ];
+    const initialExerciseCount = exerciseCatalog.length;
 
-    window.exerciseDemoUrl = (exercise) => {
-      const source = String(exercise?.videoUrl || "").trim();
-      if (!source) return "";
-      try {
-        const url = new URL(source, window.location.href);
-        if (url.hostname === "eresfitness.com" || url.hostname.endsWith(".eresfitness.com")) {
-          return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} ejercicio tecnica correcta`)}`;
-        }
-        return url.href;
-      } catch {
-        return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} ejercicio tecnica correcta`)}`;
-      }
-    };
-
-    /* Comprueba si el enlace apunta a un archivo de video reproducible en la propia página. */
-    window.isDirectVideoUrl = (url) => {
-      const source = String(url || "").trim();
-      if (!source) return false;
-      try {
-        const parsed = new URL(source, window.location.href);
-        return /\.(mp4|m4v|webm|ogv|ogg|mov)$/i.test(parsed.pathname);
-      } catch {
-        return false;
-      }
-    };
-
-    /* Devuelve el video incrustado cuando el enlace es un archivo y, si no, el enlace externo. */
-    window.exerciseDemoMarkup = (exercise) => {
-      const source = String(exercise?.videoUrl || "").trim();
-      if (!source) return "";
-      if (window.isDirectVideoUrl(source)) {
-        const poster = exercise.thumb
-          ? String(exercise.thumb)
-          : source.replace("/videos/", "/thumbnails/").replace(/\.mp4$/i, "0.webp");
-        const fallback = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} ejercicio tecnica correcta`)}`;
-        return `<div class="exercise-demo"><video src="${escapeHtml(source)}" poster="${escapeHtml(poster)}" autoplay loop muted playsinline preload="metadata" data-fallback="${escapeHtml(fallback)}" aria-label="Demostración: ${escapeHtml(exercise.name)}"></video></div>`;
-      }
-      return `<a class="video-link" href="${escapeHtml(window.exerciseDemoUrl(exercise))}" target="_blank" rel="noopener noreferrer">▶ Buscar video del ejercicio ↗</a>`;
-    };
-
-    /* Arranca los videos con autoplay en la primera interacción del usuario (algunos navegadores bloquean el autoplay automático en sitios publicados). */
-    let videosStartedByInteraction = false;
-    function startVideosOnInteraction() {
-      if (videosStartedByInteraction) return;
-      videosStartedByInteraction = true;
-      document.querySelectorAll("video[autoplay]").forEach((video) => {
-        if (video.paused) video.play().catch(() => {});
-      });
-    }
-    ["click", "touchstart", "scroll", "keydown"].forEach((eventName) => {
-      window.addEventListener(eventName, startVideosOnInteraction, { once: true, passive: true });
-    });
-
-    /* Reanuda los videos con autoplay cuando la pestaña vuelve a estar visible. */
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) return;
-      document.querySelectorAll("video[autoplay]").forEach((video) => {
-        if (video.paused) video.play().catch(() => {});
-      });
-    });
-
-    /* Reproduce cada demostración solo mientras está a la vista. */
-    (() => {
-      if (!("MutationObserver" in window)) return;
-      const observer = "IntersectionObserver" in window
-        ? new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) entry.target.play().catch(() => {});
-              else entry.target.pause();
-            });
-          }, { threshold: 0.3 })
-        : null;
-      const watch = () => {
-        document.querySelectorAll(".exercise-demo video").forEach((video) => {
-          if (video.dataset.demoWatched) return;
-          video.dataset.demoWatched = "1";
-          if (observer) observer.observe(video);
-          else video.play().catch(() => {});
-          video.addEventListener("error", () => {
-            const fallback = video.dataset.fallback;
-            if (!fallback) return;
-            const link = document.createElement("a");
-            link.className = "video-link";
-            link.href = fallback;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "▶ Buscar video del ejercicio ↗";
-            video.replaceWith(link);
-          }, { once: true });
-        });
-      };
-      const start = () => {
-        watch();
-        let scheduled = false;
-        const scheduleWatch = () => {
-          if (scheduled) return;
-          scheduled = true;
-          requestAnimationFrame(() => { scheduled = false; watch(); });
-        };
-        new MutationObserver(scheduleWatch).observe(document.body, { childList: true, subtree: true });
-      };
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-      else start();
-    })();
-
+    /* El reproductor multimedia compartido se carga antes de este script. */
 
     /* Seis rutinas de ejemplo que pueden editarse de forma independiente. */
     const dayNames = { lunes: "Lunes", martes: "Martes", miercoles: "Miércoles", jueves: "Jueves", viernes: "Viernes", sabado: "Sábado" };
@@ -4668,6 +4597,33 @@
     }
     function allExercises() { return [...exerciseCatalog, ...state.customExercises]; }
     function getExercise(id) { return allExercises().find((exercise) => exercise.id === id); }
+
+    /* Fuente única de verdad para contar ejercicios y depurar selectores. */
+    function exerciseInventory() {
+      const source = allExercises();
+      const uniqueIds = new Set(source.map((exercise) => exercise.id));
+      return {
+        origenBase: initialExerciseCount,
+        origenRemoto: Array.isArray(window.eresfitnessExercises) ? window.eresfitnessExercises.length : 0,
+        personalizados: state.customExercises.length,
+        totalFuente: source.length,
+        idsUnicos: uniqueIds.size,
+        duplicados: source.length - uniqueIds.size
+      };
+    }
+    window.zpExerciseInventory = exerciseInventory;
+    window.zpLogExerciseInventory = (context, extra = {}) => {
+      const snapshot = { ...exerciseInventory(), ...extra };
+      console.info(`[Zona de Poder][Ejercicios] ${context}`, snapshot);
+      return snapshot;
+    };
+
+    /* Avisa a cualquier selector (incluido el de asignación) de que la fuente cambió. */
+    function notifyExercisesUpdated(source) {
+      window.dispatchEvent(new CustomEvent("zp:exercises-updated", {
+        detail: { source, ...exerciseInventory() }
+      }));
+    }
 
     /* Lee el estado local con validación y comunica errores de almacenamiento. */
     function restoreState() {
@@ -4736,18 +4692,50 @@
       }
     }
 
-    /* Agrupa los ejercicios por músculo principal para que el selector siga siendo manejable. */
+    /* Normaliza un grupo muscular para que mayúsculas, acentos y espacios no creen grupos distintos. */
+    const muscleAliases = {
+      "pecho superior": "Pecho",
+      "pectorales": "Pecho",
+      "espalda media": "Espalda",
+      "dorsales": "Espalda",
+      "femorales": "Isquiotibiales",
+      "isquios": "Isquiotibiales",
+      "isquiotibial": "Isquiotibiales",
+      "deltoides": "Hombros",
+      "deltoides laterales": "Hombros",
+      "hombro": "Hombros",
+      "gluteo": "Glúteos",
+      "cuadriceps": "Cuádriceps",
+      "biceps": "Bíceps",
+      "triceps": "Tríceps",
+      "pantorrilla": "Pantorrillas",
+      "gemelos": "Pantorrillas",
+      "abdominal": "Abdomen",
+      "abdominales": "Abdomen"
+    };
+    const muscleLabels = {
+      pecho: "Pecho", espalda: "Espalda", hombros: "Hombros", biceps: "Bíceps", triceps: "Tríceps",
+      cuadriceps: "Cuádriceps", isquiotibiales: "Isquiotibiales", gluteos: "Glúteos", pantorrillas: "Pantorrillas",
+      abdomen: "Abdomen", oblicuos: "Oblicuos", antebrazos: "Antebrazos", braquial: "Braquial",
+      trapecios: "Trapecios", aductor: "Aductor", aductores: "Aductor", lumbares: "Lumbares",
+      cardio: "Cardio", "cuerpo completo": "Cuerpo completo"
+    };
+    function normalizeMuscleToken(value) {
+      return String(value || "")
+        .split(/[,·]/)[0]
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
     function muscleGroup(value) {
-      const primary = String(value || "").split(/[,·]/)[0].trim();
-      const aliases = {
-        "Pecho superior": "Pecho",
-        "Pectorales": "Pecho",
-        "Espalda media": "Espalda",
-        "Dorsales": "Espalda",
-        "Femorales": "Isquiotibiales",
-        "Deltoides laterales": "Hombros"
-      };
-      return aliases[primary] || primary || "Otros";
+      const token = normalizeMuscleToken(value);
+      if (!token) return "Otros";
+      const alias = muscleAliases[token] || "";
+      const key = normalizeMuscleToken(alias || token);
+      const label = muscleLabels[key] || alias || String(value || "").split(/[,·]/)[0].replace(/\s+/g, " ").trim() || "Otros";
+      return label.charAt(0).toUpperCase() + label.slice(1);
     }
 
     /* Renderiza el selector de ejercicios, opcionalmente filtrado por texto. */
@@ -4803,6 +4791,12 @@
       if (getExercise(previousCatalog)) catalog.value = previousCatalog;
       if (getExercise(previousLog)) logExercise.value = previousLog;
       if (getExercise(previousChart)) chartExercise.value = previousChart;
+      const rendered = catalog.querySelectorAll("option[value]").length;
+      window.zpLogExerciseInventory("Selector de gestión de ejercicios actualizado", {
+        renderizados: rendered,
+        faltantes: exerciseInventory().totalFuente - rendered
+      });
+      notifyExercisesUpdated("populateSelects");
     }
 
     /* Actualiza la pestaña activa y muestra los movimientos divididos por tipo. */
@@ -4909,22 +4903,24 @@
       if (button) deleteCustomExercise(button.dataset.deleteCustom);
     });
 
-    /* Crea una tarjeta con guía, prescripción y demostración incrustada o enlace externo. */
-    function exerciseCard(exercise, day, allowRemove = true) {
-      const video = window.exerciseDemoMarkup(exercise);
+    /* Crea la misma tarjeta visual para la rutina semanal y la rutina asignada al alumno. */
+    function exerciseCard(exercise, day, allowRemove = true, options = {}) {
+      const media = window.ExerciseMedia.render(exercise);
+      const mediaFirst = options.mediaFirst !== false;
       const removeButton = allowRemove
         ? `<button class="remove-button" type="button" data-remove="${escapeHtml(exercise.id)}" data-day="${escapeHtml(day)}">Quitar de este día</button>`
         : "";
-      return `<article class="exercise-card">
-        <header class="exercise-header"><span class="exercise-icon" aria-hidden="true">✦</span><div class="exercise-title"><h5>${escapeHtml(exercise.name)}</h5><div class="exercise-meta"><strong>${escapeHtml(exercise.type)}</strong> · ${escapeHtml(exercise.muscle)}</div></div></header>
-        <div class="exercise-body"><p class="exercise-desc">${escapeHtml(exercise.description)}</p>
+      return `<article class="exercise-card${mediaFirst ? " exercise-card--media-first" : ""}">
+        <header class="exercise-header"><span class="exercise-icon" aria-hidden="true">✦</span><div class="exercise-title"><h5>${escapeHtml(exercise.name)}</h5><div class="exercise-meta"><strong>${escapeHtml(exercise.type || "Personalizado")}</strong> · ${escapeHtml(exercise.muscle || "Grupo muscular")}</div></div></header>
+        ${mediaFirst ? media : ""}
+        <div class="exercise-body"><p class="exercise-desc">${escapeHtml(exercise.description || "Ejercicio asignado por tu entrenador.")}</p>
           <div class="prescription">
             <div class="prescription-item"><span class="prescription-label">Series</span><span class="prescription-value">${escapeHtml(exercise.series || "3 series")}</span></div>
             <div class="prescription-item"><span class="prescription-label">Repeticiones</span><span class="prescription-value">${escapeHtml(exercise.reps || "8–12 reps")}</span></div>
             <div class="prescription-item"><span class="prescription-label">${allowRemove ? "Descanso entre series" : "Descanso"}</span><span class="prescription-value">${escapeHtml(exercise.rest || "90 seg")}</span></div>
             <div class="prescription-item"><span class="prescription-label">Macropausa</span><span class="prescription-value">${escapeHtml(exercise.macro || "2 min")}</span></div>
           </div>
-        </div>${video}${removeButton}
+        </div>${mediaFirst ? "" : media}${removeButton}
       </article>`;
     }
 
@@ -4956,6 +4952,7 @@
       const name = form.elements.name.value.trim();
       const description = form.elements.description.value.trim();
       const rawUrl = form.elements.video.value.trim();
+      const rawImageUrl = form.elements.imageUrl.value.trim();
       const series = Number(form.elements.series.value);
       const reps = form.elements.reps.value.trim();
       const rest = Number(form.elements.rest.value);
@@ -4975,11 +4972,19 @@
           videoUrl = parsed.href;
         } catch (error) { createMessage.textContent = error.message || "Escribe una URL válida."; return; }
       }
+      let imageUrl = "";
+      if (rawImageUrl) {
+        try {
+          const parsed = new URL(rawImageUrl);
+          if (parsed.protocol !== "https:") throw new Error("La imagen debe usar un enlace seguro HTTPS.");
+          imageUrl = parsed.href;
+        } catch (error) { createMessage.textContent = error.message || "Escribe una URL de imagen válida."; return; }
+      }
       const exercise = {
         id: `custom-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
         name, type: form.elements.type.value, muscle: form.elements.muscle.value,
         description: description || "Realiza cada repetición con técnica controlada y un recorrido cómodo.",
-        videoUrl, series: `${series} ${series === 1 ? "serie" : "series"}`, reps,
+        videoUrl, imageUrl, series: `${series} ${series === 1 ? "serie" : "series"}`, reps,
         rest: `${rest} seg`, macro: `${formatNumber(macro, macro % 1 ? 1 : 0)} min`, custom: true
       };
       const previousCustom = state.customExercises;
@@ -5311,9 +5316,26 @@
         state.points.push(point); previous = point;
       });
       const selected = getExercise($("#chart-exercise").value);
-      $("#chart-caption").textContent = populated.length
-        ? `${selected?.name || "Ejercicio"} · mejor carga en ${populated.length} ${populated.length === 1 ? "mes" : "meses"} de ${$("#chart-year").value}.`
-        : `Sin marcas de ${selected?.name || "este ejercicio"} en ${$("#chart-year").value}. Registra un peso para ver tu evolución.`;
+      const exerciseName = selected?.name || "este ejercicio";
+      const year = $("#chart-year").value;
+      const summary = populated.length
+        ? `${selected?.name || "Ejercicio"} · mejor carga en ${populated.length} ${populated.length === 1 ? "mes" : "meses"} de ${year}.`
+        : `Sin marcas de ${exerciseName} en ${year}. Registra un peso para ver tu evolución.`;
+      $("#chart-caption").textContent = summary;
+      chartCanvas.setAttribute("aria-label", populated.length
+        ? `Gráfico de progreso de ${exerciseName} en ${year}. ${summary}`
+        : `Sin datos de progreso para ${exerciseName} en ${year}.`);
+      const table = document.getElementById("chart-data-table");
+      if (table) {
+        const body = table.querySelector("tbody");
+        const rows = values
+          .map((value, index) => value === null ? "" : `<tr><th scope="row">${monthLabels[index]}</th><td>${formatNumber(value, 1)}</td></tr>`)
+          .filter(Boolean);
+        body.innerHTML = rows.length ? rows.join("") : `<tr><td colspan="2">Sin marcas registradas.</td></tr>`;
+        const caption = document.getElementById("chart-table-caption");
+        if (caption) caption.textContent = `Datos del gráfico de progreso de ${exerciseName} en ${year}`;
+      }
+      state.activePoint = -1;
     }
     function showTooltip(event) {
       if (!state.points.length) { tooltip.style.display = "none"; return; }
@@ -5329,6 +5351,29 @@
     $("#chart-year").addEventListener("change",drawChart);
     chartCanvas.addEventListener("mousemove",showTooltip);
     chartCanvas.addEventListener("mouseleave",() => { tooltip.style.display = "none"; });
+    /* Recorrido del gráfico con teclado para lectores de pantalla y navegación sin ratón. */
+    function focusPoint(index) {
+      const total = state.points.length;
+      if (!total) return;
+      state.activePoint = ((index % total) + total) % total;
+      const point = state.points[state.activePoint];
+      const rect = chartCanvas.getBoundingClientRect();
+      tooltip.textContent = `${point.month}: ${formatNumber(point.value,1)} kg`;
+      tooltip.style.display = "block";
+      tooltip.style.left = `${Math.min(Math.max(point.x+7,5),rect.width-120)}px`;
+      tooltip.style.top = `${Math.max(point.y-12,4)}px`;
+      const announcer = document.getElementById("chart-announcer");
+      if (announcer) announcer.textContent = `${point.month}: ${formatNumber(point.value,1)} kilogramos. ${state.activePoint + 1} de ${total}.`;
+    }
+    chartCanvas.addEventListener("keydown", (event) => {
+      if (!state.points.length) return;
+      if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === "Home") focusPoint(0);
+      else if (event.key === "End") focusPoint(state.points.length - 1);
+      else focusPoint((state.activePoint ?? -1) + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    chartCanvas.addEventListener("blur", () => { tooltip.style.display = "none"; });
     window.addEventListener("resize",drawChart);
 
     /* Carga el catálogo completo de EresFitness de forma diferida y lo fusiona. */
@@ -5343,6 +5388,7 @@
           document.head.appendChild(script);
         });
       } catch (error) {
+        console.warn("[Zona de Poder][Ejercicios] No se pudo cargar el catálogo remoto; el selector usará solo el catálogo base y los ejercicios personalizados.", error);
         return;
       }
       if (!Array.isArray(window.eresfitnessExercises)) return;
@@ -5354,14 +5400,25 @@
         .trim();
       const knownIds = new Set(exerciseCatalog.map((item) => item.id));
       const knownNames = new Set(exerciseCatalog.map((item) => normalizeName(item.name)));
+      let received = 0, added = 0, skippedId = 0, skippedName = 0;
       window.eresfitnessExercises.forEach((item) => {
-        if (!item || !item.id || !item.name || !item.videoUrl) return;
+        received += 1;
+        if (!item || !item.id || !item.name) return;
         const key = normalizeName(item.name);
-        if (knownIds.has(item.id) || knownNames.has(key)) return;
+        if (knownIds.has(item.id)) { skippedId += 1; return; }
+        if (knownNames.has(key)) { skippedName += 1; return; }
         knownIds.add(item.id);
         knownNames.add(key);
         exerciseCatalog.push(item);
+        added += 1;
       });
+      window.zpLogExerciseInventory("Catálogo remoto fusionado", {
+        recibidosDelOrigen: received,
+        agregados: added,
+        omitidosPorId: skippedId,
+        omitidosPorNombreDuplicado: skippedName
+      });
+      notifyExercisesUpdated("catalogo-remoto");
     }
 
     /* Inicializa controles, restaura lo guardado y muestra la rutina del lunes. */
@@ -6060,6 +6117,7 @@
           const active = tab.dataset.studentPanel === panel;
           tab.classList.toggle("is-active", active);
           tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
         });
         if (nutritionActive) renderStudentNutrition();
       }
@@ -6141,7 +6199,7 @@
           syncStudentNutrition().then(() => {
             document.querySelector("#student-nutrition-message").textContent = "Datos sincronizados con tu cuenta.";
           }).catch(() => {
-            document.querySelector("#student-nutrition-message").textContent = "Guardado en este navegador; la sincronizaciÃ³n se reintentarÃ¡ cuando vuelva la conexiÃ³n.";
+            document.querySelector("#student-nutrition-message").textContent = "Guardado en este navegador; la sincronización se reintentará cuando vuelva la conexión.";
           });
         }
       }
@@ -6169,11 +6227,34 @@
         }
       }
 
+      /* Si la app queda abierta al cambiar el día, carga el diario de la nueva fecha. */
+      async function refreshStudentNutritionDay() {
+        if (document.hidden || localMode || !currentUser || document.body.dataset.userRole !== "student") return;
+        if (!studentNutritionDateKey || studentNutritionDateKey === localCalendarDateKey()) return;
+        studentNutritionMeals = [];
+        await loadStudentNutrition(currentUser);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshStudentNutritionDay().catch(() => {});
+      });
+      window.addEventListener("focus", () => refreshStudentNutritionDay().catch(() => {}));
+
       document.querySelectorAll(".student-dashboard-tab[data-student-panel]").forEach((tab) => {
         tab.addEventListener("click", (event) => {
           event.preventDefault(); event.stopPropagation();
           showStudentDashboardPanel(tab.dataset.studentPanel);
         });
+      });
+      document.querySelector(".student-dashboard-tabs")?.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        const tabs = [...document.querySelectorAll(".student-dashboard-tab[data-student-panel]")];
+        const currentIndex = tabs.indexOf(document.activeElement);
+        if (currentIndex === -1) return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const next = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+        next.focus();
+        showStudentDashboardPanel(next.dataset.studentPanel);
       });
       document.querySelectorAll("[data-open-nutrition]").forEach((button) => button.addEventListener("click", (event) => {
         event.preventDefault(); event.stopPropagation(); showStudentDashboardPanel("nutrition");
@@ -6234,11 +6315,26 @@
             if (!item || typeof item !== "object" || Array.isArray(item)) {
               throw new Error(`Hay un ejercicio incompleto en ${dayLabels[day]}.`);
             }
-            const name = String(item.name ?? "").trim();
-            const reps = String(item.reps ?? "").trim();
-            const muscle = String(item.muscle ?? "").trim();
+            const name = String(item.name ?? item.nombre ?? "").trim();
+            const reps = String(item.reps ?? item.repetitions ?? item.repeticiones ?? "").trim();
+            const muscle = String(item.muscle ?? item.muscleGroup ?? item.muscle_group ?? item.grupoMuscular ?? "").trim();
             const notes = String(item.notes ?? "").trim();
-            const videoUrl = String(item.videoUrl ?? "").trim();
+            const type = String(item.type ?? item.category ?? item.categoria ?? "").trim();
+            const catalogId = String(item.catalogId ?? "").trim();
+            const media = window.resolveExerciseMedia(item);
+            const videoUrl = String(media.videoUrl || "").trim();
+            const rawImage = String(media.sourceImageUrl || "").trim();
+            let imageUrl = "";
+            if (rawImage) {
+              try {
+                const parsedImage = new URL(rawImage, window.location.href);
+                if (["https:", "http:"].includes(parsedImage.protocol) || rawImage.startsWith("data:image/")) {
+                  imageUrl = rawImage;
+                }
+              } catch {
+                imageUrl = "";
+              }
+            }
             const rawSets = item.sets ?? item.setsCount ?? 4;
             const rawRest = item.rest ?? item.restSeconds ?? 90;
             const sets = typeof rawSets === "number" ? `${rawSets} series` : String(rawSets).trim();
@@ -6253,16 +6349,20 @@
               if (video.protocol !== "https:") throw new Error(`El video de "${name}" no usa HTTPS.`);
             }
             const oldSets = Number.parseInt(sets, 10);
-            const oldRestMatch = rest.match(/\d+(?:\.\d+)?/);
-            const oldRestValue = oldRestMatch ? Number(oldRestMatch[0]) : 90;
-            const oldRest = /\bmin(?:uto)?s?\b/i.test(rest) ? oldRestValue * 60 : oldRestValue;
+            const oldRestMatch = rest.match(/\d+(?:[.,]\d+)?/);
+            const oldRestValue = oldRestMatch ? Number(oldRestMatch[0].replace(",", ".")) : 90;
+            const oldRest = /\bmin(?:uto)?s?\b/i.test(rest) ? Math.round(oldRestValue * 60) : oldRestValue;
+            const oldMacroSource = String(item.macro ?? "");
+            const oldMacroMatch = oldMacroSource.match(/\d+(?:[.,]\d+)?/);
+            const oldMacroValue = oldMacroMatch ? Number(oldMacroMatch[0].replace(",", ".")) : 0;
+            const oldMacro = /\bmin(?:uto)?s?\b/i.test(oldMacroSource) ? Math.round(oldMacroValue * 60) : oldMacroValue;
             const timerValues = {
               prepareSeconds: item.prepareSeconds ?? 5,
               workSeconds: item.workSeconds ?? 60,
               restSeconds: item.restSeconds ?? (Number.isFinite(oldRest) ? oldRest : 90),
               cycles: item.cycles ?? 1,
               setsCount: item.setsCount ?? (Number.isFinite(oldSets) ? oldSets : 4),
-              setRestSeconds: item.setRestSeconds ?? 0,
+              setRestSeconds: item.setRestSeconds ?? (Number.isFinite(oldMacro) ? oldMacro : 0),
               cooldownSeconds: item.cooldownSeconds ?? 0
             };
             const limits = {
@@ -6280,12 +6380,15 @@
               ...item,
               id: String(item.id ?? `exercise-${day}-${Math.random().toString(36).slice(2, 10)}`),
               name,
+              type,
               sets,
               reps,
               rest,
               muscle,
               notes,
               videoUrl,
+              imageUrl,
+              catalogId,
               ...timerValues
             };
           });
@@ -6348,10 +6451,11 @@
       function appendExercise(parent, exercise, onRemove, onEdit) {
         const item = document.createElement("li");
         item.className = "member-exercise";
+        const view = mergeAssignedExercise(exercise, findCatalogExercise(exercise));
         const title = document.createElement("strong");
-        title.textContent = exercise.name;
+        title.textContent = view.name;
         const details = document.createElement("p");
-        details.textContent = `${exercise.muscle} · ${exercise.sets} · ${exercise.reps} · descanso ${exercise.rest}`;
+        details.textContent = `${view.type} · ${view.muscle} · ${view.sets} · ${view.reps} · descanso ${view.rest}`;
         item.append(title, details);
         const dosing = document.createElement("div");
         dosing.className = "exercise-dosing";
@@ -6376,43 +6480,12 @@
           dosing.append(chip);
         }
         item.append(dosing);
-        if (exercise.notes) {
+        if (view.notes) {
           const notes = document.createElement("p");
-          notes.textContent = exercise.notes;
+          notes.textContent = view.notes;
           item.append(notes);
         }
-        if (exercise.videoUrl) {
-          if (window.isDirectVideoUrl(exercise.videoUrl)) {
-            const demo = document.createElement("div");
-            demo.className = "exercise-demo";
-            const video = document.createElement("video");
-            video.src = exercise.videoUrl;
-            video.poster = exercise.thumb || exercise.videoUrl.replace("/videos/", "/thumbnails/").replace(/\.mp4$/i, "0.webp");
-            video.autoplay = true;
-            video.loop = true;
-            video.muted = true;
-            video.playsInline = true;
-            video.preload = "metadata";
-            video.setAttribute("aria-label", `Demostración: ${exercise.name}`);
-            video.addEventListener("error", () => {
-              const link = document.createElement("a");
-              link.href = window.exerciseDemoUrl(exercise);
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.textContent = "Buscar video del ejercicio ↗";
-              demo.replaceWith(link);
-            }, { once: true });
-            demo.append(video);
-            item.append(demo);
-          } else {
-            const link = document.createElement("a");
-            link.href = window.exerciseDemoUrl(exercise);
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "Buscar video del ejercicio ↗";
-            item.append(link);
-          }
-        }
+        item.insertAdjacentHTML("beforeend", window.ExerciseMedia.render(view));
         if (!onRemove) {
           item.append(createExerciseTimer(exercise));
         }
@@ -6684,6 +6757,88 @@
         else if (button.dataset.timerAction === "toggle") toggleTimer(timer);
       });
 
+      /* Une el ejercicio asignado con el catálogo para recuperar tipo, imagen y video aunque la rutina sea antigua. */
+      function findCatalogExercise(exercise) {
+        const source = exercise || {};
+        const normalize = (value) => String(value || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        const candidates = allExercises();
+        const byId = candidates.find((item) =>
+          (source.catalogId && item.id === source.catalogId) ||
+          (source.id && item.id === source.id)
+        );
+        if (byId) return byId;
+        const sourceName = normalize(source.name || source.nombre);
+        if (!sourceName) return null;
+        const exact = candidates.find((item) => normalize(item.name) === sourceName);
+        if (exact) return exact;
+        const mediaUrl = String(source.videoUrl || source.video_url || "").trim();
+        const imageUrl = String(source.imageUrl || source.image_url || source.thumb || "").trim();
+        const byMedia = candidates.find((item) =>
+          (mediaUrl && [item.videoUrl, item.video_url].includes(mediaUrl)) ||
+          (imageUrl && [item.thumb, item.imageUrl, item.image_url].includes(imageUrl))
+        );
+        if (byMedia) return byMedia;
+        const sourceTokens = sourceName.split(" ").filter(Boolean);
+        const scored = candidates.map((item) => {
+          const itemName = normalize(item.name);
+          if (!itemName) return null;
+          const itemTokens = new Set(itemName.split(" "));
+          let score = 0;
+          if (itemName.includes(sourceName) || sourceName.includes(itemName)) {
+            score = Math.min(itemName.length, sourceName.length) / Math.max(itemName.length, sourceName.length);
+          }
+          const hits = sourceTokens.filter((token) => itemTokens.has(token)).length;
+          const overlap = sourceTokens.length ? hits / Math.max(sourceTokens.length, itemTokens.size) : 0;
+          score = Math.max(score, overlap);
+          if (sourceTokens.length >= 2 && sourceTokens.every((token) => itemTokens.has(token))) score = Math.max(score, 0.78);
+          return { item, score };
+        }).filter((entry) => entry && entry.score >= 0.72)
+          .sort((a, b) => b.score - a.score);
+        if (!scored.length) return null;
+        if (scored.length === 1 || scored[0].score > scored[1].score + 0.08) return scored[0].item;
+        return null;
+      }
+
+      function mergeAssignedExercise(assigned, catalog) {
+        const base = catalog || {};
+        const merged = { ...base };
+        Object.entries(assigned || {}).forEach(([key, value]) => {
+          if (value !== "" && value !== null && value !== undefined) merged[key] = value;
+        });
+        const media = window.ExerciseMedia.resolve(merged);
+        const setRestSeconds = Number(assigned?.setRestSeconds ?? 0);
+        const macro = setRestSeconds > 0
+          ? (setRestSeconds % 60 === 0
+            ? `${setRestSeconds / 60} min`
+            : secondsLabel(setRestSeconds))
+          : "Sin macropausa";
+        return {
+          ...merged,
+          name: merged.name || merged.nombre,
+          nombre: merged.name || merged.nombre,
+          type: assigned?.type || assigned?.category || base.type || "Personalizado",
+          muscle: assigned?.muscle || base.muscle || "Grupo muscular",
+          description: assigned?.notes || assigned?.description || base.description || "Ejercicio asignado por tu entrenador.",
+          series: assigned?.sets || assigned?.series || base.series || "3 series",
+          reps: assigned?.reps || base.reps || "8–12 reps",
+          rest: assigned?.rest || (assigned?.restSeconds ? `${assigned.restSeconds} seg` : "") || base.rest || "90 seg",
+          macro,
+          videoUrl: media.videoUrl,
+          imageUrl: media.imageUrl,
+          explicitImageUrl: media.explicitImageUrl,
+          gifUrl: media.gifUrl,
+          mediaUrl: media.mediaUrl,
+          mediaKind: media.kind,
+          media
+        };
+      }
+
       function renderStudentRoutine() {
         const container = document.querySelector("#student-routine-days");
         const selectedExercises = assignedDays[studentActiveDay];
@@ -6713,42 +6868,51 @@
           return;
         }
 
+        const preferredTypes = ["Compuesto", "Aislado", "Isométrico"];
+        const typeHeadings = {
+          Compuesto: "Ejercicios compuestos",
+          Aislado: "Ejercicios aislados",
+          Isométrico: "Ejercicios isométricos",
+          Otros: "Otros ejercicios"
+        };
         const groups = new Map();
         selectedExercises.forEach((exercise) => {
-          const catalogExercise = exerciseCatalog.find((item) => item.name === exercise.name);
-          const type = catalogExercise?.type || "Personalizado";
-          if (!groups.has(type)) groups.set(type, []);
-          groups.get(type).push({ ...exercise, type });
+          const viewExercise = mergeAssignedExercise(exercise, findCatalogExercise(exercise));
+          if (window.ZP_DEBUG_EXERCISE_MEDIA) {
+            console.log("Ejercicio:", viewExercise.nombre || viewExercise.name);
+            console.log("videoUrl:", viewExercise.videoUrl);
+            console.log("mediaUrl:", viewExercise.mediaUrl);
+            console.log("gifUrl:", viewExercise.gifUrl);
+            console.log("mp4Url:", viewExercise.mp4Url);
+            console.log("exerciseMedia:", viewExercise.exerciseMedia);
+          }
+          const rawType = String(viewExercise.type || "Personalizado").trim();
+          const bucket = preferredTypes.find((type) => type.toLowerCase() === rawType.toLowerCase()) || "Otros";
+          if (!groups.has(bucket)) groups.set(bucket, []);
+          groups.get(bucket).push({ assigned: exercise, view: viewExercise });
         });
-        ["Compuesto", "Aislado", "Isométrico", "Personalizado"].forEach((type) => {
-          const exercises = groups.get(type);
-          if (!exercises?.length) return;
+        const orderedTypes = [
+          ...preferredTypes.filter((type) => groups.has(type)),
+          ...(groups.has("Otros") ? ["Otros"] : [])
+        ];
+        orderedTypes.forEach((type) => {
+          const entries = groups.get(type);
+          if (!entries?.length) return;
           const section = document.createElement("section");
           section.className = "exercise-group";
           const heading = document.createElement("h4");
-          heading.append(document.createTextNode(type === "Personalizado" ? "Ejercicios asignados" : `Ejercicios ${type.toLowerCase()}s`));
+          heading.append(document.createTextNode(typeHeadings[type] || "Ejercicios"));
           const groupCount = document.createElement("span");
           groupCount.style.cssText = "color:var(--muted);font-size:.68rem;font-weight:500";
-          groupCount.textContent = String(exercises.length);
+          groupCount.textContent = String(entries.length);
           heading.append(groupCount);
           const grid = document.createElement("div");
           grid.className = "exercise-grid routine-grid";
-          exercises.forEach((exercise) => {
-            const cardExercise = {
-              ...exercise,
-              description: exercise.notes || "Ejercicio asignado por tu entrenador.",
-              series: exercise.sets,
-              rest: exercise.rest,
-              macro: exercise.setRestSeconds
-                ? (exercise.setRestSeconds % 60 === 0
-                  ? `${exercise.setRestSeconds / 60} min`
-                  : secondsLabel(exercise.setRestSeconds))
-                : "Sin macropausa"
-            };
+          entries.forEach(({ assigned, view }) => {
             const card = document.createElement("div");
-            card.innerHTML = exerciseCard(cardExercise, studentActiveDay, false);
+            card.innerHTML = exerciseCard(view, studentActiveDay, false, { mediaFirst: true });
             const article = card.firstElementChild;
-            article.querySelector(".exercise-body").append(createExerciseTimer(exercise));
+            article.querySelector(".exercise-body").append(createExerciseTimer(assigned));
             grid.append(article);
           });
           section.append(heading, grid);
@@ -6757,6 +6921,11 @@
         setMessage(document.querySelector("#student-routine-message"),
           `${selectedExercises.length} ${selectedExercises.length === 1 ? "ejercicio asignado" : "ejercicios asignados"} para ${dayLabels[studentActiveDay]}.`);
       }
+
+      /* Si el catálogo remoto o los ejercicios personalizados cambian, la vista del alumno se actualiza sin reiniciar. */
+      window.addEventListener("zp:exercises-updated", () => {
+        if (typeof studentDashboard !== "undefined" && !studentDashboard.hidden) renderStudentRoutine();
+      });
 
       document.querySelector("#student-day-tabs").addEventListener("click", (event) => {
         const tab = event.target.closest("[data-student-day]");
@@ -6817,7 +6986,12 @@
         form.elements.namedItem("muscle").value = exercise.muscle;
         form.elements.namedItem("notes").value = exercise.notes || "";
         form.elements.namedItem("cooldownSeconds").value = exercise.cooldownSeconds ?? 0;
-        form.elements.namedItem("videoUrl").value = exercise.videoUrl || "";
+        const catalogExercise = findCatalogExercise(exercise);
+        const media = window.resolveExerciseMedia({ ...(catalogExercise || {}), ...exercise });
+        form.elements.namedItem("videoUrl").value = exercise.videoUrl || catalogExercise?.videoUrl || "";
+        form.elements.namedItem("type").value = exercise.type || catalogExercise?.type || "Personalizado";
+        form.elements.namedItem("imageUrl").value = media.sourceImageUrl || "";
+        form.elements.namedItem("catalogId").value = exercise.catalogId || catalogExercise?.id || "";
         form.querySelector("button[type=submit]").textContent = "Actualizar ejercicio del dia";
         form.scrollIntoView({ behavior: "smooth", block: "center" });
         form.elements.namedItem("name").focus({ preventScroll: true });
@@ -6860,30 +7034,69 @@
 
       const coachExerciseForm = document.querySelector("#coach-exercise-form");
       const coachExerciseCatalog = document.querySelector("#coach-exercise-catalog");
-      const coachGroups = new Map();
-      exerciseCatalog.forEach((exercise) => {
-        const group = muscleGroup(exercise.muscle);
-        if (!coachGroups.has(group)) coachGroups.set(group, []);
-        coachGroups.get(group).push(exercise);
-      });
-      [...coachGroups.keys()].sort((a, b) => a.localeCompare(b, "es")).forEach((group) => {
-        const optgroup = document.createElement("optgroup");
-        optgroup.label = group;
-        coachGroups.get(group)
-          .sort((a, b) => a.name.localeCompare(b.name, "es"))
-          .forEach((exercise) => optgroup.append(new Option(exercise.name, exercise.id)));
-        coachExerciseCatalog.append(optgroup);
-      });
+
+      /* Reconstruye el selector con la MISMA fuente que la gestión de ejercicios. */
+      function renderCoachExerciseCatalog() {
+        if (!coachExerciseCatalog) return;
+        const previous = coachExerciseCatalog.value;
+        const source = allExercises();
+        const groups = new Map();
+        const personal = document.createElement("optgroup");
+        personal.label = "Mis ejercicios";
+        source.forEach((exercise) => {
+          if (exercise.custom) {
+            personal.append(new Option(exercise.name, exercise.id));
+            return;
+          }
+          const group = muscleGroup(exercise.muscle);
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(exercise);
+        });
+        coachExerciseCatalog.replaceChildren(new Option("Elige un grupo para ver sus ejercicios", ""));
+        if (personal.children.length) {
+          personal.label = `Mis ejercicios (${personal.children.length})`;
+          coachExerciseCatalog.append(personal);
+        }
+        [...groups.keys()].sort((a, b) => a.localeCompare(b, "es")).forEach((group) => {
+          const list = groups.get(group).sort((a, b) => a.name.localeCompare(b.name, "es"));
+          const optgroup = document.createElement("optgroup");
+          optgroup.label = `${group} (${list.length})`;
+          list.forEach((exercise) => optgroup.append(new Option(exercise.name, exercise.id)));
+          coachExerciseCatalog.append(optgroup);
+        });
+        if (previous && source.some((exercise) => exercise.id === previous)) {
+          coachExerciseCatalog.value = previous;
+        }
+        const rendered = coachExerciseCatalog.querySelectorAll('option[value]:not([value=""])').length;
+        window.zpLogExerciseInventory("Selector de asignación de rutinas actualizado", {
+          origen: "allExercises() (catálogo base + catálogo remoto + personalizados)",
+          renderizados: rendered,
+          gruposMusculares: groups.size + (personal.children.length ? 1 : 0),
+          faltantes: source.length - rendered
+        });
+        if (rendered !== source.length) {
+          console.warn("[Zona de Poder][Ejercicios] El selector de asignación no muestra todos los ejercicios.",
+            { totalFuente: source.length, renderizados: rendered, faltantes: source.length - rendered });
+        }
+      }
+
+      renderCoachExerciseCatalog();
+      window.addEventListener("zp:exercises-updated", renderCoachExerciseCatalog);
+
       coachExerciseCatalog.addEventListener("change", () => {
-        const exercise = exerciseCatalog.find((item) => item.id === coachExerciseCatalog.value);
+        const exercise = getExercise(coachExerciseCatalog.value);
         if (!exercise) return;
         coachExerciseForm.elements.namedItem("name").value = exercise.name;
-        coachExerciseForm.elements.namedItem("sets").value = Number.parseInt(exercise.series, 10);
-        coachExerciseForm.elements.namedItem("reps").value = exercise.reps;
+        coachExerciseForm.elements.namedItem("sets").value = Number.parseInt(exercise.series, 10) || 3;
+        coachExerciseForm.elements.namedItem("reps").value = exercise.reps || "";
         coachExerciseForm.elements.namedItem("restSeconds").value = Number.parseInt(exercise.rest, 10);
-        coachExerciseForm.elements.namedItem("muscle").value = exercise.muscle;
-        coachExerciseForm.elements.namedItem("notes").value = exercise.description;
+        coachExerciseForm.elements.namedItem("muscle").value = exercise.muscle || "";
+        coachExerciseForm.elements.namedItem("notes").value = exercise.description || "";
         coachExerciseForm.elements.namedItem("videoUrl").value = exercise.videoUrl || "";
+        const media = window.resolveExerciseMedia(exercise);
+        coachExerciseForm.elements.namedItem("type").value = exercise.type || "Personalizado";
+        coachExerciseForm.elements.namedItem("imageUrl").value = media.sourceImageUrl || media.explicitImageUrl || "";
+        coachExerciseForm.elements.namedItem("catalogId").value = exercise.id || "";
       });
 
       async function loadCoachRoutine(studentId) {
@@ -7120,6 +7333,9 @@
         const values = new FormData(form);
         const day = document.querySelector("#coach-day").value;
         const videoUrl = String(values.get("videoUrl")).trim();
+        const imageUrl = String(values.get("imageUrl")).trim();
+        const category = String(values.get("type") || "Personalizado").trim() || "Personalizado";
+        const catalogId = String(values.get("catalogId") || "").trim();
         const exerciseFields = ["name", "sets", "reps", "muscle"];
         if (exerciseFields.some((field) => !String(values.get(field)).trim())) {
           setMessage(document.querySelector("#coach-message"), "Completa el nombre, las series, las repeticiones y el grupo muscular.", true);
@@ -7159,15 +7375,27 @@
             return;
           }
         }
+        if (imageUrl) {
+          try {
+            const parsedImage = new URL(imageUrl);
+            if (!["https:", "http:"].includes(parsedImage.protocol)) throw new Error();
+          } catch {
+            setMessage(document.querySelector("#coach-message"), "La imagen debe ser una URL válida.", true);
+            return;
+          }
+        }
         const updatedExercise = {
           id: editingExerciseIndex === null ? (window.crypto?.randomUUID?.() || `local-exercise-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`) : coachDays[day][editingExerciseIndex].id,
           name: String(values.get("name")).trim(),
+          type: category,
           sets: `${timingValues.sets} series`,
           reps: String(values.get("reps")).trim(),
           rest: `${timingValues.restSeconds} seg`,
           muscle: String(values.get("muscle")).trim(),
           notes: String(values.get("notes")).trim(),
           videoUrl,
+          imageUrl,
+          catalogId,
           prepareSeconds: timingValues.prepareSeconds,
           workSeconds: timingValues.workSeconds,
           restSeconds: timingValues.restSeconds,
@@ -7280,10 +7508,12 @@
             const active = tab.dataset.accessTab === name;
             tab.classList.toggle("is-active", active);
             tab.setAttribute("aria-selected", String(active));
+            tab.tabIndex = active ? 0 : -1;
           });
           forms.forEach((form) => {
             const active = form.id === `member-${name}-form`;
             form.classList.toggle("is-active", active);
+            form.hidden = !active;
           });
         }
 
@@ -7292,6 +7522,18 @@
         });
         tabs.forEach((tab) => {
           tab.addEventListener("click", () => setActiveForm(tab.dataset.accessTab));
+        });
+        const tablist = access.querySelector(".membership-tabs");
+        tablist?.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const currentIndex = tabs.indexOf(document.activeElement);
+          if (currentIndex === -1) return;
+          const next = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+          if (!next) return;
+          next.focus();
+          setActiveForm(next.dataset.accessTab);
         });
 
         setTheme("dark");
@@ -7316,7 +7558,7 @@
       const routeForHash={"#quick-access":"view-quick-access","#nutrition-assessment":"view-nutrition","#five-day-habits":"view-habits","#training-programs":"view-programs","#weekly-routines":"view-routines","#progress-section":"view-progress","#coach-panel":"view-coach"};
       let returnFocus=null, pinned=false, closeTimer=0;
       function setDrawer(open,pin=false){const wasPinned=pinned;if(pin)pinned=open;if(!open)pinned=false;drawer.classList.toggle("is-open",open);backdrop.classList.toggle("is-visible",open);backdrop.hidden=false;if(!open)window.setTimeout(()=>{if(trigger.getAttribute("aria-expanded")!=="true")backdrop.hidden=true;},300);drawer.setAttribute("aria-hidden",String(!open));drawer.inert=!open;trigger.setAttribute("aria-expanded",String(open));document.body.classList.toggle("zp-drawer-open",open);if(open&&pin){returnFocus=document.activeElement;closeButton.focus();}else if(!open&&wasPinned){const focusTarget=returnFocus;returnFocus=null;if(focusTarget&&focusTarget.focus)focusTarget.focus();}}
-      function activateView(key,hash,updateHistory=true){if(!views.some(v=>v.dataset.zpView===key))return;if(key==="view-coach"&&document.body.dataset.userRole==="trainer"){const coachPanel=document.querySelector("#coach-panel");if(coachPanel)coachPanel.hidden=false;}views.forEach(v=>{const active=v.dataset.zpView===key;v.classList.toggle("is-active",active);v.setAttribute("aria-hidden",String(!active));});document.querySelectorAll(".drawer-link[data-zp-view]").forEach(link=>{const active=link.dataset.zpView===key;link.toggleAttribute("aria-current",active);if(active)link.setAttribute("aria-current","page");});document.querySelectorAll(".zp-view-back").forEach(button=>button.hidden=key==="view-home");setDrawer(false);if(updateHistory&&hash)history.pushState({zpView:key},"",hash);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const activeViews=views.filter(v=>v.dataset.zpView===key);activeViews.forEach(v=>{v.classList.remove("is-active");void v.offsetWidth;v.classList.add("is-active");});if(key==="view-progress")requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));}
+      function activateView(key,hash,updateHistory=true){if(!views.some(v=>v.dataset.zpView===key))return;if(key==="view-coach"&&document.body.dataset.userRole==="trainer"){const coachPanel=document.querySelector("#coach-panel");if(coachPanel)coachPanel.hidden=false;}views.forEach(v=>{const active=v.dataset.zpView===key;v.classList.toggle("is-active",active);v.setAttribute("aria-hidden",String(!active));});document.querySelectorAll(".drawer-link[data-zp-view]").forEach(link=>{const active=link.dataset.zpView===key;link.toggleAttribute("aria-current",active);if(active)link.setAttribute("aria-current","page");});document.querySelectorAll(".zp-view-back").forEach(button=>button.hidden=key==="view-home");setDrawer(false);if(updateHistory&&hash)history.pushState({zpView:key},"",hash);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const activeViews=views.filter(v=>v.dataset.zpView===key);activeViews.forEach(v=>{v.classList.remove("is-active");void v.offsetWidth;v.classList.add("is-active");});if(key==="view-progress")requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));if(updateHistory&&activeViews[0]){const target=activeViews[0];target.tabIndex=-1;requestAnimationFrame(()=>target.focus({preventScroll:true}));}}
       views.filter(v=>v.dataset.zpView!=="view-home").forEach(view=>{if(!view.querySelector(":scope > .zp-view-back")){const back=document.createElement("button");back.type="button";back.className="zp-view-back";back.innerHTML="&#8592; Volver al Inicio";back.addEventListener("click",()=>activateView("view-home","#welcome-title"));view.insertBefore(back,view.firstChild);}});
       function scheduleEdgeClose(){window.clearTimeout(closeTimer);closeTimer=window.setTimeout(()=>{if(!pinned&&!drawer.matches(":hover"))setDrawer(false);},180);}
       trigger.addEventListener("click",()=>setDrawer(trigger.getAttribute("aria-expanded")!=="true",true));
@@ -7373,6 +7615,31 @@
       });
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) videos.forEach((video) => video.pause());
       syncVideoControl();
+    })();
+  </script>
+  <script>
+    (() => {
+      const lazyVideos = [...document.querySelectorAll("[data-lazy-video]")];
+      if (!lazyVideos.length) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const load = (video) => {
+        if (video.dataset.loaded === "1") return;
+        video.dataset.loaded = "1";
+        video.querySelectorAll("source[data-src]").forEach((source) => {
+          source.src = source.dataset.src;
+          source.removeAttribute("data-src");
+        });
+        video.load();
+      };
+      const start = (video) => { load(video); if (!reduced) video.play().catch(() => {}); };
+      if (!("IntersectionObserver" in window)) { lazyVideos.forEach(load); return; }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) start(entry.target);
+          else entry.target.pause();
+        });
+      }, { rootMargin: "200px 0px" });
+      lazyVideos.forEach((video) => observer.observe(video));
     })();
   </script>
   <script src="pwa.js"></script>

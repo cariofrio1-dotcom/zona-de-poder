@@ -97,7 +97,7 @@
     const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const links = [
       { href: 'index.html', icon: '⚡', label: 'Inicio', match: ['index.html'] },
-      { href: 'calculadoradecalorias.html', icon: '🥗', label: 'Nutrición', match: ['calculadoradecalorias.html', 'macros.html'] },
+      { href: 'MACROS.html', icon: '🥗', label: 'Nutrición', match: ['macros.html', 'calculadoradecalorias.html', 'pagina2.html'] },
       { href: 'interfazdeaplicacion.html', icon: '🏋️', label: 'Rutinas', match: ['interfazdeaplicacion.html'] },
       { href: '#', icon: '↑', label: 'Arriba', top: true }
     ];

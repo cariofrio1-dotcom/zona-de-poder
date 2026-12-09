@@ -1,0 +1,10 @@
+{
+  "name": "zona-de-poder",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "audit:exercises": "node scripts/audit-exercises.cjs",
+    "serve": "python -m http.server 8765 --bind 127.0.0.1"
+  }
+}
