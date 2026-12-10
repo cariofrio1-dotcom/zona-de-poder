@@ -2090,6 +2090,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/camino-del-poder.css">
   <style id="premium-overrides">
     body { background-attachment: fixed; }
     .topbar { background: rgba(6,8,13,.55) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
@@ -4008,6 +4009,7 @@
         <nav class="student-dashboard-tabs" role="tablist" aria-label="Secciones de tu panel">
           <button class="student-dashboard-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="student-routine-view" data-student-panel="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6M4 3v4a2 2 0 0 0 4 0V3M6 9v12M16 3v18M16 3c2.5 2 4 4.5 4 7v2h-4"/></svg> Mi Rutina Semanal</button>
           <button class="student-dashboard-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="student-nutrition-view" data-student-panel="nutrition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.5-2.7 7-6.4 7-10.4A7 7 0 0 0 5 11.6C5 15.6 7.5 19.3 12 22Z"/><path d="M12 21c-.4-5.4 1.2-9.3 4.8-12.2M11.8 14.3l-4-3.1"/></svg> Calor&#237;as &amp; Macros Hoy</button>
+          <button class="student-dashboard-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="student-camino-view" id="student-camino-tab" data-student-panel="camino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> Camino del Poder</button>
         </nav>
         <div id="student-routine-view" class="student-dashboard-view" data-student-dashboard-panel="routine" role="tabpanel">
         <div class="section-head"><div><span class="step">01 · Programa semanal</span><h2 id="student-dashboard-title">Tus rutinas</h2><p id="student-routine-updated">Selecciona un día para consultar los ejercicios que te asignó tu entrenador.</p></div></div>
@@ -4061,6 +4063,10 @@
               <p class="student-nutrition-message" id="student-nutrition-message" role="status" aria-live="polite"></p>
             </article>
           </div>
+        </section>
+        <section id="student-camino-view" class="student-dashboard-view" data-student-dashboard-panel="camino" role="tabpanel" aria-labelledby="student-camino-tab" hidden>
+          <div class="student-nutrition-heading"><div><span class="student-hub-kicker">TU AVENTURA</span><h2>Camino del Poder</h2><p>Convierte tus hábitos diarios en XP, niveles, logros e insignias. Tu progreso viaja contigo al iniciar sesión.</p></div></div>
+          <div data-camino-mount data-camino-variant="student"></div>
         </section>
         <dialog class="student-goals-dialog" id="student-goals-dialog" aria-labelledby="student-goals-title">
           <form id="student-goals-form" method="dialog">
@@ -4303,6 +4309,14 @@
         </div>
       </section>
 
+      <!-- Camino del Poder: convierte los hábitos diarios en una aventura con XP, niveles, logros e insignias. -->
+      <section class="panel panel-pad" id="camino-del-poder" aria-labelledby="camino-title">
+        <div class="section-head">
+          <div><span class="step">Tu aventura</span><h2 id="camino-title">Camino del Poder</h2><p>Completa tus hábitos diarios, gana XP y asciende por las 10 cumbres del poder. Tu progreso se guarda en este dispositivo y se sincroniza con tu cuenta al iniciar sesión.</p></div>
+        </div>
+        <div data-camino-mount data-camino-variant="public"></div>
+      </section>
+
       </div>
       <div class="zp-view-section" data-zp-view="view-programs">
       <div class="section-divider" role="separator" aria-label="Programas de entrenamiento">
@@ -4535,6 +4549,7 @@
   </div>
 
   <script src="assets/js/exercise-media.js"></script>
+  <script src="assets/js/camino-del-poder.js"></script>
   <script>
     "use strict";
 
@@ -5190,7 +5205,22 @@
       progressBar.setAttribute("aria-valuenow", String(completed));
       checks.forEach((check) => check.closest(".habit-day").classList.toggle("is-complete", check.checked));
     }
-    document.querySelectorAll(".habit-day-check").forEach((check) => check.addEventListener("change", updateHabitProgress));
+    /* Conecta la rutina de bienestar con el Camino del Poder: cada día suma 15 XP. */
+    const habitChecks = [...document.querySelectorAll(".habit-day-check")];
+    function syncCaminoMissions() {
+      habitChecks.forEach((check, index) => {
+        check.checked = Boolean(window.CaminoDelPoder?.getRoutineMission?.(index + 1));
+      });
+      updateHabitProgress();
+    }
+    habitChecks.forEach((check, index) => {
+      check.addEventListener("change", () => {
+        updateHabitProgress();
+        window.CaminoDelPoder?.setRoutineMission?.(index + 1, check.checked, check.closest(".habit-day") || check);
+      });
+    });
+    window.addEventListener("zp:camino-updated", syncCaminoMissions);
+    syncCaminoMissions();
 
     /* Guarda una marca validada, refresca el historial y actualiza la selección del gráfico. */
     $("#log-form").addEventListener("submit", (event) => {
@@ -5996,6 +6026,7 @@
         localMode = true;
         document.body.classList.add("members-enabled", "local-coach-mode");
         document.body.dataset.userRole = "trainer";
+        enterCamino({ id: "local-trainer", email: "", user_metadata: {} }, { full_name: "Entrenador local" });
         window.dispatchEvent(new CustomEvent("zp:local-mode"));
         accessPanel.hidden = true;
         mainApp.hidden = false;
@@ -7165,6 +7196,28 @@
         renderCoachDraft();
       }
 
+      /* Identifica al usuario en el Camino del Poder y sincroniza su progreso con Supabase. */
+      function enterCamino(user, profile) {
+        const camino = window.CaminoDelPoder;
+        if (!camino || !user) return;
+        const metadata = user.user_metadata || {};
+        const ownerId = user.id || null;
+        camino.enter({
+          id: user.id || user.email || "invitado",
+          email: user.email || "",
+          name: profile?.full_name || user.email || "Atleta",
+          remote: metadata.zp_camino || null,
+          save: localMode ? null : async (nextState) => {
+            // Si la sesión cambió mientras esperaba el guardado, no escribas en otra cuenta.
+            if (!currentUser || (ownerId && currentUser.id !== ownerId)) return;
+            const freshMetadata = currentUser.user_metadata || {};
+            const { data, error } = await client.auth.updateUser({ data: { ...freshMetadata, zp_camino: nextState } });
+            if (error) throw error;
+            if (data?.user && currentUser?.id === data.user.id) currentUser = data.user;
+          }
+        });
+      }
+
       async function setSession(session) {
         if (localMode) { await activateLocalMode(); return; }
         // USER_UPDATED may fire after nutrition metadata is synced; keep the live routine/day view intact.
@@ -7178,6 +7231,7 @@
         studentDashboard.hidden = true;
         coachPanel.hidden = true;
         if (!currentUser) {
+          window.CaminoDelPoder?.leave();
           sessionPanel.hidden = true;
           mainApp.hidden = true;
           accessPanel.hidden = false;
@@ -7199,6 +7253,7 @@
         sessionName.textContent = `${profile.full_name || profile.email} · ${profile.role === "trainer" ? "Entrenador" : "Alumno"}`;
         document.body.dataset.userRole = profile.role;
         maybeShowWelcome(profile);
+        enterCamino(currentUser, profile);
         if (profile.role === "student") {
           studentDashboard.hidden = false;
           document.querySelector("#student-greeting-name").textContent = profile.full_name || profile.email || "Alumno";
@@ -7288,6 +7343,7 @@
       document.querySelector("#member-signout").addEventListener("click", async () => {
         if (localMode) {
           stopActiveTimer();
+          window.CaminoDelPoder?.leave();
           currentUser = null;
           document.body.classList.remove("local-coach-mode");
           document.body.removeAttribute("data-user-role");

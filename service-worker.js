@@ -1,12 +1,13 @@
 "use strict";
 
-const CACHE_NAME = "zona-de-poder-v18";
+const CACHE_NAME = "zona-de-poder-v19";
 const APP_FILES = [
   "./", "./index.html", "./calculadoradecalorias.html", "./pagina2.html", "./MACROS.html",
   "./interfazdeaplicacion.html", "./offline.html", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./pwa.js",
   "./assets/css/premium.css", "./assets/css/macros.css", "./assets/js/ui.js",
   "./assets/js/exercise-media.js", "./assets/images/exercise-default.svg",
+  "./assets/js/camino-del-poder.js", "./assets/css/camino-del-poder.css",
   "./assets/js/nutrition-engine.js", "./assets/js/nutrition-storage.js", "./assets/data/ejercicios-eresfitness.js",
   "./assets/img/nutribalance-hero.jpg", "./assets/img/nutribalance-hero.webp", "./assets/images/hero-poster.webp",
   "./David_laid_desktop-1600.jpg", "./David_laid_desktop-1600.webp",
