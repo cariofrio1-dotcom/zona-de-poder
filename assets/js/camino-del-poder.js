@@ -438,6 +438,7 @@
       <div class="cdp-toasts" role="status" aria-live="polite" aria-atomic="false"></div>
       <div class="cdp-levelup" role="dialog" aria-modal="true" aria-labelledby="cdp-levelup-title" hidden>
         <div class="cdp-levelup-card">
+          <div class="cdp-levelup-emblem" data-levelup-emblem aria-hidden="true"></div>
           <span class="cdp-levelup-kicker">NIVEL ALCANZADO</span>
           <span class="cdp-levelup-number" data-levelup-number>2</span>
           <h2 id="cdp-levelup-title" data-levelup-name>Disciplina</h2>
@@ -517,6 +518,8 @@
     modal.style.setProperty("--level-color", levelInfo.color);
     modal.querySelector("[data-levelup-number]").textContent = String(levelInfo.level);
     modal.querySelector("[data-levelup-name]").textContent = levelInfo.name;
+    const emblem = modal.querySelector("[data-levelup-emblem]");
+    if (emblem) emblem.innerHTML = avatarSvg(levelInfo, "levelup");
     modal.hidden = false;
     void modal.offsetWidth;
     modal.classList.add("is-open");
@@ -658,6 +661,104 @@
         ${starMarkup}
         ${crown ? `<path class="cdp-avatar-crown" d="M48 30 L56 16 L64 26 L70 12 L76 26 L84 16 L92 30 Z"/>` : ""}
       </svg>`;
+  }
+
+  /*
+   * Personaje evolutivo: gana masa muscular, accesorios y aura con cada nivel.
+   * Se dibuja como silueta de energía para mantener un look de videojuego.
+   */
+  function powerCharacterSvg(level, uid) {
+    const rank = level.level;
+    const mass = (rank - 1) / 9;
+    const x = 80;
+    const shoulder = 23 + mass * 19;
+    const waist = 11 + mass * 5;
+    const armW = 6.5 + mass * 5.5;
+    const legW = 10 + mass * 5;
+    const headR = 11 + mass * 2;
+    const fistR = armW * 0.62;
+    const shoulderY = 64;
+    const hipY = 118;
+    const footY = 186;
+    const fistY = 126;
+    const leftS = x - shoulder;
+    const rightS = x + shoulder;
+    const leftF = leftS - 4;
+    const rightF = rightS + 4;
+    const hasBand = rank >= 2;
+    const hasWraps = rank >= 3;
+    const hasBelt = rank >= 4;
+    const hasPauldron = rank >= 5;
+    const doublePauldron = rank >= 6;
+    const hasCape = rank >= 7;
+    const glowingEyes = rank >= 8;
+    const hasCrown = rank >= 9;
+    const maxAura = rank >= 10;
+    const flameBase = fistY - 2;
+    const flameTop = flameBase - (20 + rank * 2.4);
+    const sparks = Array.from({ length: Math.min(8, rank) }, (_, index) => {
+      const sx = 16 + ((index * 41 + rank * 13) % 128);
+      const sy = 48 + ((index * 31 + rank * 7) % 128);
+      return `<circle cx="${sx}" cy="${sy}" r="${(1 + (index % 3) * 0.5).toFixed(1)}" fill="${level.color}" opacity=".5"/>`;
+    }).join("");
+    return `<svg class="cdp-character-svg" viewBox="0 0 160 200" role="img" aria-label="Personaje nivel ${rank}: ${escapeHtml(level.name)}. Fuerza ${rank} de 10.">
+      <defs>
+        <linearGradient id="cdp-char-body-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b4f9e"/><stop offset=".55" stop-color="#0d2258"/><stop offset="1" stop-color="#030a20"/>
+        </linearGradient>
+        <linearGradient id="cdp-char-armor-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${level.color}"/><stop offset="1" stop-color="${level.glow}" stop-opacity=".55"/>
+        </linearGradient>
+        <radialGradient id="cdp-char-aura-${uid}">
+          <stop offset="0" stop-color="${level.color}" stop-opacity=".55"/><stop offset="1" stop-color="${level.color}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cdp-char-cape-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${level.color}" stop-opacity=".9"/><stop offset="1" stop-color="#0b1a44" stop-opacity=".95"/>
+        </linearGradient>
+        <radialGradient id="cdp-char-flame-${uid}">
+          <stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="${x}" cy="${footY + 6}" rx="${46 + mass * 14}" ry="7" fill="#020716" opacity=".85"/>
+      <ellipse cx="${x}" cy="118" rx="${62 + rank * 1.6}" ry="${78 + rank}" fill="url(#cdp-char-aura-${uid})" opacity="${(0.16 + rank * 0.05).toFixed(2)}"/>
+      ${rank >= 5 ? `<ellipse cx="${x}" cy="120" rx="60" ry="74" fill="none" stroke="${level.color}" stroke-opacity=".22" stroke-dasharray="3 6"/>` : ""}
+      ${maxAura ? `<ellipse cx="${x}" cy="120" rx="72" ry="88" fill="none" stroke="#fbbf24" stroke-opacity=".4" stroke-dasharray="2 5"/>` : ""}
+      ${sparks}
+
+      ${hasCape ? `<path d="M ${leftS + 4} ${shoulderY} C ${leftS - 16} ${shoulderY + 48}, ${leftS - 10} ${hipY + 34}, ${x - 6} ${footY - 10} L ${x} ${footY - 20} L ${x + 6} ${footY - 10} C ${rightS + 10} ${hipY + 34}, ${rightS + 16} ${shoulderY + 48}, ${rightS - 4} ${shoulderY} Z" fill="url(#cdp-char-cape-${uid})" opacity=".85"/>` : ""}
+
+      <path d="M ${x - waist + 1} ${hipY - 4} Q ${x - waist - 3} ${footY - 40}, ${x - waist - 6} ${footY - 10}" fill="none" stroke="url(#cdp-char-body-${uid})" stroke-width="${legW}" stroke-linecap="round"/>
+      <path d="M ${x + waist - 1} ${hipY - 4} Q ${x + waist + 3} ${footY - 40}, ${x + waist + 6} ${footY - 10}" fill="none" stroke="url(#cdp-char-body-${uid})" stroke-width="${legW}" stroke-linecap="round"/>
+      <ellipse cx="${x - waist - 6}" cy="${footY - 6}" rx="${legW * 0.72}" ry="5.5" fill="#0b2258" stroke="${level.color}" stroke-opacity=".35"/>
+      <ellipse cx="${x + waist + 6}" cy="${footY - 6}" rx="${legW * 0.72}" ry="5.5" fill="#0b2258" stroke="${level.color}" stroke-opacity=".35"/>
+
+      <path d="M ${leftS + 2} ${shoulderY + 4} Q ${leftS - 10} ${shoulderY + 24} ${leftF} ${fistY}" fill="none" stroke="url(#cdp-char-body-${uid})" stroke-width="${armW}" stroke-linecap="round"/>
+      <path d="M ${rightS - 2} ${shoulderY + 4} Q ${rightS + 10} ${shoulderY + 24} ${rightF} ${fistY}" fill="none" stroke="url(#cdp-char-body-${uid})" stroke-width="${armW}" stroke-linecap="round"/>
+      <circle cx="${leftS - 7}" cy="${shoulderY + 20}" r="${armW * 0.62}" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".25"/>
+      <circle cx="${rightS + 7}" cy="${shoulderY + 20}" r="${armW * 0.62}" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".25"/>
+      <circle cx="${leftF}" cy="${fistY}" r="${fistR}" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".45"/>
+      <circle cx="${rightF}" cy="${fistY}" r="${fistR}" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".45"/>
+      ${hasWraps ? `<rect x="${leftF - fistR}" y="${fistY - 2}" width="${fistR * 2}" height="4" rx="2" fill="${level.color}" opacity=".8"/><rect x="${rightF - fistR}" y="${fistY - 2}" width="${fistR * 2}" height="4" rx="2" fill="${level.color}" opacity=".8"/>` : ""}
+
+      <path d="M ${leftS} ${shoulderY} C ${leftS - 2} ${shoulderY + 20}, ${x - waist - 4} ${hipY - 14}, ${x - waist} ${hipY} L ${x + waist} ${hipY} C ${x + waist + 4} ${hipY - 14}, ${rightS + 2} ${shoulderY + 20}, ${rightS} ${shoulderY} C ${x + shoulder * 0.55} ${shoulderY - 6}, ${x - shoulder * 0.55} ${shoulderY - 6}, ${leftS} ${shoulderY} Z" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".3" stroke-width="1.2"/>
+
+      <path d="M ${x - waist - 3} ${hipY - 10} L ${x + waist + 3} ${hipY - 10} L ${x + waist - 2} ${hipY + 12} L ${x + 2} ${hipY + 12} L ${x} ${hipY - 2} L ${x - 2} ${hipY + 12} L ${x - waist + 2} ${hipY + 12} Z" fill="#071733" stroke="${level.color}" stroke-opacity=".3"/>
+      ${hasBelt ? `<rect x="${x - waist - 3}" y="${hipY - 12}" width="${waist * 2 + 6}" height="6" rx="3" fill="url(#cdp-char-armor-${uid})"/><path d="M ${x} ${hipY - 15} L ${x + 5} ${hipY - 9} L ${x} ${hipY - 3} L ${x - 5} ${hipY - 9} Z" fill="#fbbf24"/>` : ""}
+
+      <path d="M ${x + 2} 78 L ${x - 7} 94 H ${x - 1} L ${x - 4} 106 L ${x + 7} 89 H ${x + 1} Z" fill="url(#cdp-char-armor-${uid})"/>
+
+      <circle cx="${x}" cy="44" r="${headR}" fill="url(#cdp-char-body-${uid})" stroke="${level.color}" stroke-opacity=".55"/>
+      ${hasBand ? `<rect x="${x - headR}" y="40" width="${headR * 2}" height="4.5" fill="${level.color}" opacity=".85"/><path d="M ${x - headR} 44 L ${x - headR - 8} 50 L ${x - headR - 3} 51 Z" fill="${level.color}" opacity=".65"/>` : ""}
+      ${glowingEyes ? `<rect x="${x - 6}" y="43" width="4.5" height="3" rx="1.5" fill="#fef08a"/><rect x="${x + 2}" y="43" width="4.5" height="3" rx="1.5" fill="#fef08a"/>` : `<path d="M ${x - 5} 45 H ${x + 5}" stroke="${level.color}" stroke-width="2" stroke-linecap="round" opacity=".45"/>`}
+      ${hasCrown ? `<path d="M ${x - 9} 33 L ${x - 5} 24 L ${x} 31 L ${x + 5} 24 L ${x + 9} 33 Z" fill="#fbbf24"/>` : ""}
+
+      ${hasPauldron ? `<circle cx="${leftS}" cy="${shoulderY - 1}" r="${7 + mass * 4}" fill="url(#cdp-char-armor-${uid})" stroke="#fbbf24" stroke-opacity=".35"/>` : ""}
+      ${doublePauldron ? `<circle cx="${rightS}" cy="${shoulderY - 1}" r="${7 + mass * 4}" fill="url(#cdp-char-armor-${uid})" stroke="#fbbf24" stroke-opacity=".35"/>` : ""}
+
+      <path d="M ${rightF} ${flameBase} C ${rightF - 10} ${flameBase - 12}, ${rightF + 3} ${flameTop - 8}, ${rightF - 2} ${flameTop} C ${rightF + 13} ${flameTop + 8}, ${rightF + 13} ${flameBase - 12}, ${rightF} ${flameBase} Z" fill="url(#cdp-char-flame-${uid})" class="cdp-char-flame"/>
+      <path d="M ${rightF + 1} ${flameBase - 2} C ${rightF - 3} ${flameBase - 8}, ${rightF + 4} ${flameTop + 6}, ${rightF + 2} ${flameTop + 4} C ${rightF + 7} ${flameTop + 9}, ${rightF + 7} ${flameBase - 8}, ${rightF + 1} ${flameBase - 2} Z" fill="#fff7c2" opacity=".85"/>
+    </svg>`;
   }
 
   function valueForm(habit, value) {
@@ -871,8 +972,11 @@
             </div>
           </div>
           <div class="cdp-hero-avatar">
-            <div class="cdp-avatar" data-tier="${level.level}">${avatarSvg(level, uid)}</div>
-            <span class="cdp-level-chip">${escapeHtml(level.name)}</span>
+            <div class="cdp-character" data-tier="${level.level}">${powerCharacterSvg(level, uid)}</div>
+            <div class="cdp-character-pips" role="img" aria-label="Fuerza ${level.level} de 10">
+              ${Array.from({ length: 10 }, (_, index) => `<i class="${index < level.level ? "is-on" : ""}"></i>`).join("")}
+            </div>
+            <span class="cdp-level-chip">NIVEL ${level.level} · ${escapeHtml(level.name)}</span>
           </div>
         </header>
 
