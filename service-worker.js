@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "zona-de-poder-v20";
+const CACHE_NAME = "zona-de-poder-v21";
 const APP_FILES = [
   "./", "./index.html", "./calculadoradecalorias.html", "./pagina2.html", "./MACROS.html",
   "./interfazdeaplicacion.html", "./offline.html", "./manifest.webmanifest", "./icon.svg",

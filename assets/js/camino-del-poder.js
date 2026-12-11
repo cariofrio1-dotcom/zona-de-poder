@@ -80,12 +80,62 @@
     { id: "perfect", name: "Perfección", icon: "💯", rarity: "legendario", description: "Completa un día perfecto.", test: (c) => c.perfectDays >= 1 }
   ];
 
-  const HABIT_BY_ID = new Map(HABITS.map((habit) => [habit.id, habit]));
+  const HABIT_BY_ID_INITIAL = new Map(HABITS.map((habit) => [habit.id, habit]));
   const HABIT_COLORS = {
     sleep: "#818cf8", water: "#38bdf8", breakfast: "#fbbf24", midmorning: "#f59e0b",
     lunch: "#34d399", snack: "#a3e635", dinner: "#fb7185", training: "#ff2a85",
     weight: "#22d3ee", recovery: "#a78bfa", mood: "#facc15"
   };
+
+  /* Lista de hábitos activa: por defecto la base, o la configurada por el entrenador. */
+  let activeHabits = HABITS;
+  let HABIT_BY_ID = new Map(HABIT_BY_ID_INITIAL);
+
+  function isActiveHabit(habit) {
+    return habit.active !== false;
+  }
+
+  function visibleHabits() {
+    return activeHabits.filter(isActiveHabit);
+  }
+
+  function normalizeHabit(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const id = String(raw.id || "").trim();
+    if (!id) return null;
+    const kind = ["toggle", "counter", "value"].includes(raw.kind) ? raw.kind : "toggle";
+    return {
+      id,
+      name: String(raw.name || "Hábito").slice(0, 60),
+      icon: String(raw.icon || "⚡").slice(0, 8),
+      xp: clamp(Math.round(Number(raw.xp) || 10), 1, 500),
+      kind,
+      active: raw.active !== false,
+      hint: String(raw.hint || "Hábito personalizado de tu entrenador.").slice(0, 160),
+      max: Number.isFinite(Number(raw.max)) ? Number(raw.max) : 1,
+      value: raw.value,
+      min: raw.min,
+      options: Array.isArray(raw.options) ? raw.options.slice(0, 10) : undefined,
+      labels: Array.isArray(raw.labels) ? raw.labels.slice(0, 10) : undefined,
+      unit: raw.unit
+    };
+  }
+
+  function setHabits(list) {
+    if (!Array.isArray(list)) {
+      activeHabits = HABITS;
+    } else if (!list.length) {
+      activeHabits = [];
+    } else {
+      activeHabits = list.map(normalizeHabit).filter(Boolean);
+      if (!activeHabits.length) activeHabits = HABITS;
+    }
+    HABIT_BY_ID = new Map(activeHabits.map((habit) => [habit.id, habit]));
+  }
+
+  function getHabits() {
+    return activeHabits.slice();
+  }
 
   /* ------------------------------------------------------------------ */
   /* Utilidades puras (exportadas para pruebas)                          */
@@ -122,7 +172,7 @@
 
   function xpForDay(record) {
     if (!record || typeof record !== "object") return 0;
-    return HABITS.reduce((sum, habit) => sum + habitXp(habit, record[habit.id]), 0);
+    return activeHabits.reduce((sum, habit) => sum + habitXp(habit, record[habit.id]), 0);
   }
 
   function daysXp(days) {
@@ -182,8 +232,9 @@
     let moodDays = 0;
     const mealHabits = ["breakfast", "midmorning", "lunch", "snack", "dinner"];
     for (const record of Object.values(days)) {
-      totalHabits += HABITS.filter((habit) => habitXp(habit, record[habit.id]) > 0).length;
-      if (HABITS.every((habit) => habitXp(habit, record[habit.id]) > 0)) perfectDays += 1;
+      totalHabits += activeHabits.filter((habit) => habitXp(habit, record[habit.id]) > 0).length;
+      const visible = visibleHabits();
+      if (visible.length && visible.every((habit) => habitXp(habit, record[habit.id]) > 0)) perfectDays += 1;
       if (clamp(Number(record.water) || 0, 0, 8) >= 8) waterFullDays += 1;
       if (mealHabits.every((id) => Boolean(record[id]))) mealFullDays += 1;
       if (record.training) trainingDays += 1;
@@ -249,7 +300,7 @@
 
   function sanitizeDay(record) {
     const clean = {};
-    HABITS.forEach((habit) => {
+    activeHabits.forEach((habit) => {
       const value = sanitizeHabitValue(habit, record?.[habit.id]);
       if (value !== undefined) clean[habit.id] = value;
     });
@@ -321,6 +372,7 @@
 
   let identity = GUEST_ID;
   let displayName = "Atleta";
+  let ranking = [];
   let state = defaultState();
   let saveRemote = null;
   let saveTimer = 0;
@@ -942,7 +994,9 @@
     const percent = next ? clamp((inLevel / span) * 100, 0, 100) : 100;
     const today = dateKey();
     const record = state.days[today] || {};
-    const doneToday = HABITS.filter((habit) => habitXp(habit, record[habit.id]) > 0).length;
+    const habits = visibleHabits();
+    const doneToday = habits.filter((habit) => habitXp(habit, record[habit.id]) > 0).length;
+    const dailyPercent = habits.length ? Math.round((doneToday / habits.length) * 100) : 0;
     const dateLabel = new Intl.DateTimeFormat("es-EC", { weekday: "long", day: "numeric", month: "long" })
       .format(new Date()).replace(/^./, (character) => character.toUpperCase());
     const trailPoints = [[50, 0], ...LEVELS.map((item, index) => [index % 2 === 0 ? 22 : 78, ((index + 0.5) / LEVELS.length) * 100]), [50, 100]];
@@ -962,6 +1016,7 @@
               <span class="cdp-chip cdp-chip-level">NIVEL ${level.level}</span>
               <span class="cdp-chip">${formatXp(summary.xp)} XP</span>
               <span class="cdp-chip">🔥 ${summary.streak} días</span>
+              <span class="cdp-chip">🎯 ${dailyPercent}% hoy</span>
             </div>
             <div class="cdp-xp-meta">
               <strong>${formatXp(summary.xp)} XP</strong>
@@ -981,7 +1036,8 @@
         </header>
 
         <div class="cdp-stats">
-          <div class="cdp-stat"><strong>${doneToday}/${HABITS.length}</strong><span>hábitos hoy</span></div>
+          <div class="cdp-stat"><strong>${doneToday}/${habits.length}</strong><span>hábitos hoy</span></div>
+          <div class="cdp-stat"><strong>${dailyPercent}%</strong><span>progreso diario</span></div>
           <div class="cdp-stat"><strong>${summary.totalHabits}</strong><span>hábitos totales</span></div>
           <div class="cdp-stat"><strong>${summary.achievements}/${ACHIEVEMENTS.length}</strong><span>logros</span></div>
           <div class="cdp-stat"><strong>${summary.badges}/${BADGES.length}</strong><span>insignias</span></div>
@@ -994,11 +1050,13 @@
           <section class="cdp-card cdp-habits-card" aria-labelledby="cdp-habits-${uid}">
             <div class="cdp-card-head">
               <div><span class="cdp-eyebrow">MISIÓN DIARIA</span><h4 id="cdp-habits-${uid}">Hábitos de hoy</h4></div>
-              <span class="cdp-pill">${doneToday}/${HABITS.length} completados</span>
+              <span class="cdp-pill">${doneToday}/${habits.length} completados</span>
             </div>
             <p class="cdp-date">${escapeHtml(dateLabel)} · Los hábitos se reinician cada día.</p>
             <div class="cdp-habit-grid">
-              ${HABITS.map((habit) => habitCard(habit, record)).join("")}
+              ${habits.length
+                ? habits.map((habit) => habitCard(habit, record)).join("")
+                : `<p class="cdp-empty">Tu entrenador todavía no configuró hábitos para ti. Mientras tanto puedes disfrutar del mapa y tus logros.</p>`}
             </div>
             <p class="cdp-bonus"><span aria-hidden="true">🎁</span> Bonus: cada día de la rutina de bienestar completado suma <strong>${MISSION_XP} XP</strong> extra.</p>
           </section>
@@ -1026,7 +1084,7 @@
             <div class="cdp-adventure">
               <span class="cdp-adventure-title">Tu aventura</span>
               <div class="cdp-adventure-stops">
-                <div><i aria-hidden="true">⚡</i><strong>Hábitos</strong><small>${doneToday}/${HABITS.length} hoy</small></div>
+                <div><i aria-hidden="true">⚡</i><strong>Hábitos</strong><small>${doneToday}/${habits.length} hoy</small></div>
                 <div><i aria-hidden="true">🏆</i><strong>Logros</strong><small>${summary.achievements}/${ACHIEVEMENTS.length}</small></div>
                 <div><i aria-hidden="true">🛡️</i><strong>Insignias</strong><small>${summary.badges}/${BADGES.length}</small></div>
                 <div><i aria-hidden="true">🔥</i><strong>Racha</strong><small>${summary.streak} días</small></div>
@@ -1068,6 +1126,20 @@
                 </div>`;
               }).join("")}
             </div>
+          </section>
+
+          <section class="cdp-card cdp-ranking-card" aria-labelledby="cdp-ranking-${uid}">
+            <div class="cdp-card-head">
+              <div><span class="cdp-eyebrow">COMPETENCIA</span><h4 id="cdp-ranking-${uid}">Ranking de atletas</h4></div>
+              <span class="cdp-pill">${ranking.length && ranking.findIndex((row) => row.isMe) >= 0 ? `#${ranking.findIndex((row) => row.isMe) + 1}` : "Sin datos"}</span>
+            </div>
+            ${ranking.length
+              ? `<ol class="cdp-ranking">${ranking.map((row, index) => `<li class="${row.isMe ? "is-me" : ""}">
+                  <span class="cdp-rank-pos">${index + 1}</span>
+                  <strong>${escapeHtml(row.name)}${row.isMe ? " · tú" : ""}</strong>
+                  <span class="cdp-rank-xp">${formatXp(row.xp)} XP</span>
+                </li>`).join("")}</ol>`
+              : `<p class="cdp-empty">Inicia sesión con tu correo para ver tu posición entre los deportistas de Zona de Poder.</p>`}
           </section>
         </div>
         <p class="cdp-footnote">Tu progreso se guarda en este dispositivo y, al iniciar sesión con tu correo, se sincroniza con tu cuenta de Zona de Poder.</p>
@@ -1181,10 +1253,27 @@
   /* Identidad y arranque                                              */
   /* ------------------------------------------------------------------ */
 
+  function sanitizeRanking(rows) {
+    return Array.isArray(rows)
+      ? rows.slice(0, 50).map((row) => ({
+          name: String(row?.name || "Atleta").slice(0, 80),
+          xp: Math.max(0, Math.round(Number(row?.xp) || 0)),
+          isMe: Boolean(row?.isMe)
+        })).filter((row) => row.xp > 0 || row.isMe)
+      : [];
+  }
+
+  function setRanking(rows) {
+    ranking = sanitizeRanking(rows);
+    renderAll();
+  }
+
   function enter(options = {}) {
+    setHabits(Array.isArray(options.habits) ? options.habits : null);
     identity = String(options.id || options.email || GUEST_ID);
     displayName = String(options.name || options.email || "Atleta");
     saveRemote = typeof options.save === "function" ? options.save : null;
+    if (Array.isArray(options.ranking)) ranking = sanitizeRanking(options.ranking);
     const local = readLocal();
     const remote = options.remote ? sanitizeState(options.remote) : null;
     state = mergeStates(local, remote);
@@ -1231,6 +1320,10 @@
     leave,
     setRoutineMission,
     getRoutineMission,
+    setRanking,
+    setHabits,
+    getHabits,
+    getRanking: () => ranking.slice(),
     getIdentity: () => identity,
     getState: () => sanitizeState(state),
     getSummary: () => summarize(state),

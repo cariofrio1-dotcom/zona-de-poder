@@ -138,3 +138,49 @@ test("Camino del Poder is mounted in habits and in the student dashboard", () =>
   assert.match(worker, /camino-del-poder\.css/);
 });
 
+test("trainer-configured habits replace the default list and drive XP", () => {
+  camino.setHabits([
+    { id: "custom-1", name: "Estirar", icon: "🧘", xp: 25 },
+    { id: "custom-2", name: "Meditar", icon: "🧠", xp: 15, active: false }
+  ]);
+  assert.deepEqual([...camino.getHabits().map((habit) => habit.id)], ["custom-1", "custom-2"]);
+  assert.equal(camino.xpForDay({ "custom-1": 1, "custom-2": 1 }), 40);
+  assert.equal(camino.xpForDay({ sleep: 1 }), 0, "default habits no longer count once replaced");
+  const clean = camino.sanitizeState({ days: { "2026-12-10": { "custom-1": 1, sleep: 1 } } });
+  assert.deepEqual([...Object.keys(clean.days["2026-12-10"])], ["custom-1"]);
+  camino.setHabits(null);
+  assert.equal(camino.getHabits().length, 11, "guest mode falls back to the base routine");
+});
+
+test("ranking keeps valid rows and marks the current athlete", () => {
+  camino.setRanking([
+    { name: "Ana", xp: 120 },
+    { name: "Luis", xp: 0 },
+    { name: "Yo", xp: 80, isMe: true },
+    { name: "", xp: -5 }
+  ]);
+  const rows = [...camino.getRanking()];
+  assert.deepEqual(rows.map((row) => row.name), ["Ana", "Yo"]);
+  assert.equal(rows[1].isMe, true);
+  assert.equal(rows[0].xp, 120);
+  camino.setRanking([]);
+});
+
+test("coach panel and Supabase schema wire the per-athlete Camino", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const id of ["coach-camino", "coach-habit-form", "coach-habit-list", "coach-camino-compliance", "coach-ranking-list"]) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing coach control ${id}`);
+  }
+  for (const marker of ["athlete_habits", "camino_progress", "camino_players", "camino_leaderboard"]) {
+    assert.match(html, new RegExp(marker), `index.html must use ${marker}`);
+  }
+  const schema = fs.readFileSync("supabase-schema.sql", "utf8");
+  for (const table of ["athlete_habits", "camino_progress", "camino_players"]) {
+    assert.match(schema, new RegExp(`create table if not exists public\\.${table}`), `schema missing ${table}`);
+    assert.match(schema, new RegExp(`alter table public\\.${table} enable row level security`), `${table} needs RLS`);
+  }
+  assert.match(schema, /function public\.camino_leaderboard/);
+  assert.match(schema, /grant execute on function public\.camino_leaderboard\(\) to authenticated/);
+});
+
+
