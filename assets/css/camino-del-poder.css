@@ -1020,6 +1020,10 @@
 .cdp-compliance-bar small { color: var(--cdp-muted); font-size: .48rem; }
 .cdp-coach-hint { margin: 0; color: var(--cdp-muted); font-size: .58rem; }
 .cdp-coach-ranking { margin-top: 14px; padding: 14px; border: 1px solid var(--cdp-line); border-radius: 15px; background: rgba(2, 8, 26, .42); }
+.cdp-coach-preview { margin-top: 14px; padding: 14px; border: 1px solid var(--cdp-line); border-radius: 15px; background: rgba(2, 8, 26, .42); }
+.cdp-coach-preview[hidden] { display: none !important; }
+.cdp-coach-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.cdp-coach-preview-head h4 { margin: 0; color: #e0f2fe; font-size: .76rem; }
 #coach-ranking-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
 #coach-ranking-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 6px 9px; border-radius: 9px; background: rgba(8, 26, 66, .45); font-size: .6rem; }
 #coach-ranking-list li.is-me { outline: 1px solid rgba(251, 191, 36, .4); }

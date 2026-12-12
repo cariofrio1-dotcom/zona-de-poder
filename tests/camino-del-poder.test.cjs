@@ -127,7 +127,7 @@ test("Camino del Poder is mounted in habits and in the student dashboard", () =>
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /assets\/js\/camino-del-poder\.js/);
   assert.match(html, /assets\/css\/camino-del-poder\.css/);
-  assert.equal((html.match(/data-camino-mount/g) || []).length, 2, "public and student mounts");
+  assert.equal((html.match(/data-camino-mount/g) || []).length, 3, "public, student and coach preview mounts");
   assert.match(html, /data-student-panel="camino"/);
   assert.match(html, /data-student-dashboard-panel="camino"/);
   assert.match(html, /zp_camino/, "progress must sync with Supabase user metadata");

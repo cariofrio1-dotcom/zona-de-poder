@@ -1274,7 +1274,7 @@
     displayName = String(options.name || options.email || "Atleta");
     saveRemote = typeof options.save === "function" ? options.save : null;
     if (Array.isArray(options.ranking)) ranking = sanitizeRanking(options.ranking);
-    const local = readLocal();
+    const local = options.fresh ? defaultState() : readLocal();
     const remote = options.remote ? sanitizeState(options.remote) : null;
     state = mergeStates(local, remote);
     evaluateUnlocks(summarize(state), state, true);

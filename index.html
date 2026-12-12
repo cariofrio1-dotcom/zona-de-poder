@@ -4552,6 +4552,7 @@
             </div>
             <div class="cdp-coach-actions">
               <span class="cdp-coach-student" id="coach-camino-student">Sin alumno</span>
+              <button class="member-button member-button-secondary" type="button" id="coach-preview-open">Vista previa del deportista</button>
               <button class="member-button member-button-secondary" type="button" id="coach-camino-refresh">Actualizar</button>
             </div>
           </div>
@@ -4583,6 +4584,13 @@
           <div class="cdp-coach-ranking">
             <h4>Ranking de deportistas</h4>
             <ol id="coach-ranking-list"></ol>
+          </div>
+          <div class="cdp-coach-preview" id="coach-camino-preview" hidden>
+            <div class="cdp-coach-preview-head">
+              <h4>Vista previa del deportista</h4>
+              <button class="member-button member-button-secondary" type="button" id="coach-preview-close">Cerrar vista previa</button>
+            </div>
+            <div data-camino-mount data-camino-variant="coach-preview"></div>
           </div>
         </section>
       </section>
@@ -7286,6 +7294,8 @@
       let coachCaminoRanking = [];
       let athleteCaminoSavedRows = new Map();
       let caminoRefreshTimer = 0;
+      let coachPreviewOpen = false;
+      let previewSaveTimer = 0;
 
       function persistLocalCamino() {
         try { localStorage.setItem(CAMINO_LOCAL_KEY, JSON.stringify(localCamino)); }
@@ -7323,8 +7333,15 @@
         if (!studentId) return [];
         if (localMode || !client) {
           const days = localCamino.progress[studentId] || {};
+          const habitRows = localCamino.habits[studentId] || [];
           return Object.entries(days).flatMap(([day, record]) =>
-            Object.entries(record || {}).map(([habitKey, value]) => ({ day, habit_key: habitKey, value, xp: 0, updated_at: "" })));
+            Object.entries(record || {}).map(([habitKey, value]) => {
+              const raw = habitRows.find((habit) => String(habit.id) === String(habitKey))
+                || CAMINO_DEFAULT_HABITS.find((habit) => String(habit.id) === String(habitKey));
+              const habit = raw ? (raw.kind ? raw : caminoHabitFromRow(raw)) : null;
+              const xp = habit ? (window.CaminoDelPoder?.habitXp(habit, value) || 0) : 0;
+              return { day, habit_key: habitKey, value, xp, updated_at: "" };
+            }));
         }
         const since = new Date();
         since.setDate(since.getDate() - daysBack);
@@ -7681,6 +7698,86 @@
         }
       }
 
+      function coachStudentName() {
+        const select = document.querySelector("#coach-student");
+        return select?.selectedOptions?.[0]?.textContent?.trim() || "Alumno";
+      }
+
+      function saveLocalPreviewProgress(studentId, snapshot) {
+        localCamino.progress[studentId] = {};
+        Object.entries(snapshot.days || {}).forEach(([day, record]) => {
+          localCamino.progress[studentId][day] = { ...record };
+        });
+        localCamino.meta[studentId] = {
+          sound: snapshot.sound !== false,
+          xp: window.CaminoDelPoder.totalXp(snapshot),
+          achievements: snapshot.achievements || {},
+          badges: snapshot.badges || {},
+          updated_at: new Date().toISOString()
+        };
+        persistLocalCamino();
+        window.clearTimeout(previewSaveTimer);
+        previewSaveTimer = window.setTimeout(() => { loadCoachCamino(studentId).catch(() => {}); }, 300);
+      }
+
+      async function openCoachCaminoPreview() {
+        if (!coachCaminoStudentId) { coachCaminoMessage("Selecciona un deportista.", true); return; }
+        const camino = window.CaminoDelPoder;
+        const container = document.querySelector("#coach-camino-preview");
+        if (!camino || !container) return;
+        const habits = coachCaminoHabits.length
+          ? coachCaminoHabits.map(caminoHabitFromRow)
+          : CAMINO_DEFAULT_HABITS.map((habit) => ({ ...habit, active: true }));
+        let progressRows = [];
+        try { progressRows = await fetchCaminoProgress(coachCaminoStudentId, 120); } catch { progressRows = coachCaminoRows; }
+        let meta = {};
+        try { meta = await fetchCaminoMeta(coachCaminoStudentId); } catch { meta = {}; }
+        const days = {};
+        progressRows.forEach((row) => {
+          const day = String(row.day).slice(0, 10);
+          days[day] = days[day] || {};
+          days[day][String(row.habit_key)] = row.value;
+        });
+        container.hidden = false;
+        coachPreviewOpen = true;
+        camino.enter({
+          id: `preview:${coachCaminoStudentId}`,
+          name: `${coachStudentName()} · vista previa`,
+          habits,
+          ranking: coachCaminoRanking,
+          fresh: true,
+          remote: {
+            days,
+            sound: meta.sound !== false,
+            achievements: meta.achievements || {},
+            badges: meta.badges || {},
+            updatedAt: meta.updated_at || ""
+          },
+          save: localMode ? (snapshot) => saveLocalPreviewProgress(coachCaminoStudentId, snapshot) : null
+        });
+        container.scrollIntoView({ behavior: "smooth", block: "start" });
+        coachCaminoMessage(localMode
+          ? "Vista previa interactiva: marca hábitos para probar XP, niveles, cumplimiento y ranking."
+          : "Vista previa de solo lectura del Camino de este deportista.");
+      }
+
+      function closeCoachCaminoPreview() {
+        if (!coachPreviewOpen) return;
+        coachPreviewOpen = false;
+        const container = document.querySelector("#coach-camino-preview");
+        if (container) container.hidden = true;
+        window.clearTimeout(previewSaveTimer);
+        if (localMode) {
+          window.CaminoDelPoder?.enter({ id: "local-trainer", name: "Entrenador local" });
+        } else if (currentUser) {
+          enterCamino(currentUser, { full_name: currentUser.user_metadata?.full_name || currentUser.email });
+        } else {
+          window.CaminoDelPoder?.leave();
+        }
+      }
+
+      document.querySelector("#coach-preview-open")?.addEventListener("click", () => openCoachCaminoPreview().catch(() => {}));
+      document.querySelector("#coach-preview-close")?.addEventListener("click", closeCoachCaminoPreview);
       document.querySelector("#coach-habit-form")?.addEventListener("submit", (event) => {
         event.preventDefault();
         saveCoachHabit(event.currentTarget);
@@ -7847,6 +7944,7 @@
       });
 
       document.querySelector("#coach-student").addEventListener("change", async (event) => {
+        closeCoachCaminoPreview();
         editingExerciseIndex = null;
         editingExerciseDay = "";
         document.querySelector("#coach-exercise-form").querySelector("button[type=submit]").textContent = "+ Agregar ejercicio al dia";
